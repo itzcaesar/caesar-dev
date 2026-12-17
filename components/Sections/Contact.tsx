@@ -61,7 +61,6 @@ const Contact: React.FC = () => {
             <h5 className="font-mono text-[10px] text-gray-500 mb-4 uppercase tracking-widest">{t.connect}</h5>
             <ul className="space-y-2">
               <li><a href="#" className="text-sm font-bold hover:text-sw-accent uppercase transition-colors">Github</a></li>
-              <li><a href="#" className="text-sm font-bold hover:text-sw-accent uppercase transition-colors">Instagram</a></li>
             </ul>
           </div>
         </div>

@@ -123,7 +123,6 @@ This project is open source and available under the [MIT License](LICENSE).
 **Muhammad Caesar Rifqi**
 
 - GitHub: [@itzcaesar](https://github.com/itzcaesar)
-- Instagram: [@caesarfqi](https://instagram.com/caesarfqi)
 - Email: muhammadcaesarrifqi@gmail.com
 
 ## 🙏 Acknowledgments
