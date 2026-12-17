@@ -1,6 +1,0 @@
-{
-  "framework": "vite",
-  "installCommand": "mkdir -p live-portfolio && git archive 879f05e6d36ad95e3f6d4cb3cd1de3dd79fd9c16 | tar -x -C live-portfolio && cd live-portfolio && npm ci --no-audit --no-fund",
-  "buildCommand": "cd live-portfolio && npm run build && test -f dist/assets/index-BmOdgB39.js && ! grep -Eiq 'instagram|caesarfqi' dist/assets/*.js",
-  "outputDirectory": "live-portfolio/dist"
-}
