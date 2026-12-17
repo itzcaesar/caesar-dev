@@ -27,7 +27,6 @@ const siteSettings = {
     backToPortfolioLabel: 'BACK TO PORTFOLIO',
     socials: [
       { platform: 'Github', url: 'https://github.com/itzcaesar', icon: 'github' },
-      { platform: 'Instagram', url: 'https://www.instagram.com/caesarfqi/', icon: 'instagram' },
     ],
     uiLabels: {
       projectDetails: 'PROJECT DETAILS',
@@ -57,7 +56,6 @@ const siteSettings = {
     backToPortfolioLabel: 'KEMBALI KE PORTOFOLIO',
     socials: [
       { platform: 'Github', url: 'https://github.com/itzcaesar', icon: 'github' },
-      { platform: 'Instagram', url: 'https://www.instagram.com/caesarfqi/', icon: 'instagram' },
     ],
     uiLabels: {
       projectDetails: 'DETAIL PROYEK',
