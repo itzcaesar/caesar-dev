@@ -4,25 +4,27 @@
     "order": 1,
     "company": "AL-Store Hosting",
     "companyUrl": "https://alstore.space",
-    "role": { "en": "Full Stack Developer", "id": "Full Stack Developer" },
+    "role": { "en": "Full Stack Developer & Tech Lead", "id": "Full Stack Developer & Tech Lead" },
     "start": "2026-01",
     "end": null,
     "summary": {
-      "en": "Developing the storefront, CMS, and custom Pterodactyl game panel features while keeping WeMX billing and server provisioning in sync.",
-      "id": "Mengembangkan storefront, CMS, dan fitur custom di Pterodactyl panel sambil menjaga billing WeMX dan provisioning server tetap sinkron."
+      "en": "Leading the full development cycle, VPS infrastructure, pull request reviews, storefront, CMS, and custom Pterodactyl game panel features alongside WeMX billing.",
+      "id": "Memimpin penuh development cycle, manajemen VPS, review PR, hingga pengembangan storefront, CMS, dan fitur custom Pterodactyl panel yang terintegrasi dengan billing WeMX."
     },
     "highlights": {
       "en": [
+        "Own the end-to-end development cycle across repositories—reviewing pull requests, setting engineering standards, and managing Linux VPS infrastructure and deployments.",
         "Developed custom features, UI work, and integrations directly on the Pterodactyl game panel alongside the WeMX billing stack.",
         "Built the PayloadCMS storefront and WeMX sync layer over custom endpoints so pricing, coupons, and announcements update automatically.",
         "Split the backend into modular Node.js and React services and cut page load time by 40% through bundle and query optimisation."
       ],
       "id": [
+        "Memegang penuh development cycle lintas repo—menangani review PR, standar engineering, serta manajemen infrastruktur Linux VPS dan deployment.",
         "Mengembangkan fitur custom, UI, dan integrasi langsung di Pterodactyl game panel bersama stack billing WeMX.",
         "Membangun storefront PayloadCMS dan sync layer WeMX lewat custom endpoint supaya harga, kupon, dan pengumuman ter-update otomatis.",
         "Memecah backend ke service Node.js dan React terpisah serta memangkas load time halaman sebesar 40% lewat optimasi bundle dan query."
       ]
     },
-    "tech": ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "PayloadCMS", "Pterodactyl"]
+    "tech": ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "PayloadCMS", "Pterodactyl", "Linux VPS"]
   }
 ]
