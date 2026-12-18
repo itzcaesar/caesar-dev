@@ -1,37 +1,29 @@
 {
-  "name": "m.-caesar-rifqi-|-archive",
-  "private": true,
-  "version": "0.0.0",
+  "name": "caesar-ascii-portfolio",
   "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "db:down": "docker compose down",
-    "db:up": "docker compose up -d postgres",
-    "build": "next build",
-    "dev": "next dev",
-    "payload": "payload",
-    "payload:generate-types": "payload generate:types",
-    "payload:migrate": "payload migrate",
-    "payload:migrate:create": "payload migrate:create",
-    "seed": "payload run scripts/seed.ts",
-    "start": "next start"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "og": "node scripts/build-og.mjs",
+    "cv": "node scripts/build-cv.mjs",
+    "sync:github": "node scripts/sync-github.mjs"
   },
   "dependencies": {
-    "@payloadcms/db-postgres": "^3.84.1",
-    "@payloadcms/next": "^3.84.1",
-    "framer-motion": "^12.23.26",
-    "lucide-react": "^0.562.0",
-    "next": "^16.2.6",
-    "payload": "^3.84.1",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3"
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/inter": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "astro": "^7.2.3"
   },
   "devDependencies": {
-    "@types/node": "^22.14.0",
-    "@types/react": "19.2.15",
-    "@types/react-dom": "^19.2.3",
-    "autoprefixer": "^10.5.0",
-    "postcss": "^8.5.15",
-    "tailwindcss": "^3.4.19",
-    "typescript": "~5.8.2"
+    "@astrojs/check": "^0.9.10",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
   }
 }

@@ -1,0 +1,225 @@
+[
+  {
+    "id": "openmix",
+    "repoName": "OpenMix",
+    "code": "PRJ-01",
+    "order": 1,
+    "featured": true,
+    "domain": "systems",
+    "name": "OpenMix",
+    "year": "2026",
+    "stars": 3,
+    "summary": {
+      "en": "Virtual audio mixer for Windows with low-latency ASIO/WASAPI routing, per-strip VST3 plugin hosting, multi-device buses, and per-app audio capture.",
+      "id": "Virtual audio mixer untuk Windows dengan routing ASIO/WASAPI low-latency, hosting plugin VST3 per strip, multi-device bus, dan per-app audio capture."
+    },
+    "flow": "APPS ──▶ WASAPI/ASIO ──▶ [VST3 STRIP DSP] ──▶ MULTI-DEVICE BUSES",
+    "notes": {
+      "en": [
+        "Built in C++ with JUCE for native Windows audio routing and low-latency monitoring.",
+        "Hosts VST3 effects independently per channel strip with isolated per-application capture."
+      ],
+      "id": [
+        "Dibangun pakai C++ dan JUCE untuk native Windows audio routing dan monitoring low-latency.",
+        "Menjalankan efek VST3 terpisah di tiap channel strip dengan isolasi capture audio per aplikasi."
+      ]
+    },
+    "tags": ["C++", "JUCE", "VST3", "ASIO / WASAPI", "Windows"],
+    "site": "https://itzcaesar.github.io/OpenMix/",
+    "repo": "https://github.com/itzcaesar/OpenMix"
+  },
+  {
+    "id": "midas-bot",
+    "repoName": "midas-bot",
+    "code": "PRJ-02",
+    "order": 2,
+    "featured": true,
+    "domain": "ml",
+    "name": "MIDAS",
+    "year": "2026",
+    "stars": 10,
+    "summary": {
+      "en": "ML-powered XAUUSD trading signal engine computing 162 technical indicators across multiple timeframes and streaming structured alerts to Discord.",
+      "id": "Trading signal engine berbasis machine learning untuk XAUUSD yang menghitung 162 indikator teknikal lintas timeframe dan mengirim alert terstruktur ke Discord."
+    },
+    "flow": "XAUUSD FEEDS ──▶ 162 FEATURES ──▶ ML CLASSIFIER ──▶ DISCORD SIGNALS",
+    "notes": {
+      "en": [
+        "Combines Ichimoku, ADX, Fibonacci, RSI divergences, and candlestick structures across timeframes.",
+        "Supports scalping, intraday, swing, and position workflows — most-starred public repo (10★)."
+      ],
+      "id": [
+        "Menggabungkan Ichimoku, ADX, Fibonacci, divergensi RSI, dan pola candlestick lintas timeframe.",
+        "Mendukung workflow scalping, intraday, swing, dan position — repo publik dengan stars terbanyak (10★)."
+      ]
+    },
+    "tags": ["Python", "Machine learning", "Discord"],
+    "site": null,
+    "repo": "https://github.com/itzcaesar/midas-bot"
+  },
+  {
+    "id": "alstore-landing",
+    "repoName": null,
+    "code": "PRJ-03",
+    "order": 3,
+    "featured": true,
+    "domain": "web",
+    "name": "AL-Store Hosting",
+    "year": "2026",
+    "stars": 0,
+    "summary": {
+      "en": "Storefront, CMS, and custom Pterodactyl panel development for a game hosting provider. Syncs discounts, coupons, and announcements from WeMX billing endpoints.",
+      "id": "Storefront, CMS, dan custom development Pterodactyl panel untuk game hosting provider. Sync diskon, kupon, dan pengumuman langsung dari endpoint billing WeMX."
+    },
+    "flow": "WeMX + PTERODACTYL ──▶ SYNC ENDPOINTS ──▶ PAYLOAD CMS ──▶ NEXT.JS STOREFRONT",
+    "notes": {
+      "en": [
+        "Active development on the Pterodactyl game panel (custom UI, extensions, and integrations) alongside WeMX billing.",
+        "Split backend into modular Node.js services and cut storefront load time by 40% via bundle and PostgreSQL query optimisation."
+      ],
+      "id": [
+        "Pengembangan aktif di Pterodactyl game panel (custom UI, extension, dan integrasi) bersama sistem billing WeMX.",
+        "Memecah backend ke service Node.js modular dan memangkas load time storefront 40% lewat optimasi bundle dan query PostgreSQL."
+      ]
+    },
+    "tags": ["Next.js", "React", "TypeScript", "PayloadCMS", "PostgreSQL", "Pterodactyl"],
+    "site": "https://alstore.space",
+    "repo": null
+  },
+  {
+    "id": "googleform-autofill",
+    "repoName": "googleform-autofill",
+    "code": "PRJ-04",
+    "order": 4,
+    "featured": true,
+    "domain": "systems",
+    "name": "AutoGForm",
+    "year": "2026",
+    "stars": 0,
+    "summary": {
+      "en": "Python automation tool for Google Forms with multi-page navigation, batch submissions, custom JSON payload schemas, dry-run validation, and structured audit logs.",
+      "id": "CLI automation Python untuk Google Forms dengan dukungan multi-page, batch submit, custom JSON schema, mode dry-run, dan audit log terstruktur."
+    },
+    "flow": "JSON DATASET ──▶ MULTI-PAGE RUNNER ──▶ DRY-RUN / BATCH ──▶ AUDIT LOG",
+    "notes": {
+      "en": [
+        "Supports multi-page Google Forms flows and batch submission from user-defined JSON datasets.",
+        "Includes dry-run mode to validate field mappings safely before submitting, with full audit logging."
+      ],
+      "id": [
+        "Mendukung form multi-page dan batch submission dari dataset JSON custom.",
+        "Dilengkapi mode dry-run untuk validasi mapping field sebelum submit, plus audit log lengkap."
+      ]
+    },
+    "tags": ["Python", "Automation", "JSON", "CLI"],
+    "site": null,
+    "repo": "https://github.com/itzcaesar/googleform-autofill"
+  },
+  {
+    "id": "umotor",
+    "repoName": "uMotor",
+    "code": "PRJ-05",
+    "order": 5,
+    "featured": true,
+    "domain": "web",
+    "name": "uMotor",
+    "year": "2026",
+    "stars": 0,
+    "summary": {
+      "en": "Motorcycle ownership platform built around AstraPay payments. Riders book workshop service and track rides, workshops manage queues and earnings, and ops monitor from one console.",
+      "id": "Platform kepemilikan motor berbasis pembayaran AstraPay. Rider bisa booking servis dan tracking perjalanan, bengkel mengatur antrean dan pemasukan, dan tim ops memantau semuanya dari satu console."
+    },
+    "flow": "RIDER APP ──▶ ASTRAPAY ──▶ WORKSHOP QUEUE ──▶ OPS CONSOLE",
+    "notes": {
+      "en": [
+        "Connects three surfaces — rider booking & ride logs, workshop queue management, and a unified ops dashboard.",
+        "Uses verified maintenance behaviour to unlock motorcycle financing tiers around AstraPay."
+      ],
+      "id": [
+        "Menghubungkan tiga sisi — booking & log perjalanan rider, antrean bengkel, dan ops dashboard terpusat.",
+        "Memanfaatkan riwayat servis terverifikasi untuk membuka opsi pembiayaan berbasis AstraPay."
+      ]
+    },
+    "tags": ["TypeScript", "Next.js", "AstraPay"],
+    "site": null,
+    "repo": "https://github.com/itzcaesar/uMotor"
+  },
+  {
+    "id": "laporin",
+    "repoName": "laporin",
+    "code": "PRJ-06",
+    "order": 6,
+    "featured": true,
+    "domain": "web",
+    "name": "Laporin",
+    "year": "2026",
+    "stars": 0,
+    "summary": {
+      "en": "Civic issue reporting platform built for IOFEST 2026 Web Development. Residents file local infrastructure reports and track status through resolution.",
+      "id": "Platform pelaporan warga untuk lomba Web Development IOFEST 2026. Warga bisa melaporkan masalah fasilitas publik dan memantau status penanganannya sampai selesai."
+    },
+    "flow": "CITIZEN REPORT ──▶ TRIAGE QUEUE ──▶ STATUS LEDGER ──▶ PUBLIC MAP",
+    "notes": {
+      "en": [
+        "Competition entry for IOFEST 2026 built with TypeScript and Next.js.",
+        "End-to-end issue lifecycle from public submission to verified closure."
+      ],
+      "id": [
+        "Dibangun untuk kompetisi IOFEST 2026 menggunakan TypeScript dan Next.js.",
+        "Mencakup alur pelaporan penuh dari laporan masuk, triase, sampai verifikasi selesai."
+      ]
+    },
+    "tags": ["TypeScript", "Next.js", "Civic tech"],
+    "site": null,
+    "repo": "https://github.com/itzcaesar/laporin"
+  },
+  {
+    "id": "aman-gak-nih",
+    "repoName": "aman-gak-nih",
+    "code": "ARC-01",
+    "order": 7,
+    "featured": false,
+    "domain": "web",
+    "name": "AmanGakNih.id",
+    "year": "2026",
+    "stars": 0,
+    "summary": {
+      "en": "Real-time website security analyzer and phishing detector for Indonesian domains using Google Safe Browsing, VirusTotal, and custom heuristics.",
+      "id": "Scanner keamanan website dan detektor phishing real-time untuk domain Indonesia menggunakan Google Safe Browsing, VirusTotal, dan custom heuristics."
+    },
+    "flow": "TARGET URL ──▶ SAFE BROWSING + VIRUSTOTAL ──▶ HEURISTICS ──▶ VERDICT",
+    "notes": {
+      "en": [
+        "Full-stack Laravel 12 + React + Inertia.js application with real-time URL risk inspection.",
+        "Combines external threat intelligence APIs with local phishing-pattern heuristics."
+      ],
+      "id": [
+        "Aplikasi full-stack Laravel 12 + React + Inertia.js untuk inspeksi risiko URL secara real-time.",
+        "Menggabungkan API threat intelligence eksternal dengan custom heuristics pola phishing lokal."
+      ]
+    },
+    "tags": ["Laravel 12", "React", "Inertia.js", "PHP"],
+    "site": null,
+    "repo": "https://github.com/itzcaesar/aman-gak-nih"
+  },
+  {
+    "id": "telu-pdf-hub",
+    "repoName": "telu-pdf-hub",
+    "code": "ARC-02",
+    "order": 8,
+    "featured": false,
+    "domain": "ml",
+    "name": "Tel-U PDF Hub",
+    "year": "2026",
+    "stars": 0,
+    "summary": {
+      "en": "Student PDF processing and OCR hub for Telkom University backed by Python FastAPI.",
+      "id": "Web toolkit PDF dan OCR untuk mahasiswa Telkom University dengan backend Python FastAPI."
+    },
+    "flow": "PDF UPLOAD ──▶ FASTAPI WORKER ──▶ PYTHON OCR ──▶ STRUCTURED OUTPUT",
+    "notes": { "en": [], "id": [] },
+    "tags": ["Python", "FastAPI", "OCR", "JavaScript"],
+    "site": "https://telu-pdf.my.id",
+    "repo": "https://github.com/itzcaesar/telu-pdf-hub"
+  }
+]

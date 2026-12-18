@@ -1,0 +1,28 @@
+[
+  {
+    "id": "al-store-hosting",
+    "order": 1,
+    "company": "AL-Store Hosting",
+    "companyUrl": "https://alstore.space",
+    "role": { "en": "Full Stack Developer", "id": "Full Stack Developer" },
+    "start": "2026-01",
+    "end": null,
+    "summary": {
+      "en": "Developing the storefront, CMS, and custom Pterodactyl game panel features while keeping WeMX billing and server provisioning in sync.",
+      "id": "Mengembangkan storefront, CMS, dan fitur custom di Pterodactyl panel sambil menjaga billing WeMX dan provisioning server tetap sinkron."
+    },
+    "highlights": {
+      "en": [
+        "Developed custom features, UI work, and integrations directly on the Pterodactyl game panel alongside the WeMX billing stack.",
+        "Built the PayloadCMS storefront and WeMX sync layer over custom endpoints so pricing, coupons, and announcements update automatically.",
+        "Split the backend into modular Node.js and React services and cut page load time by 40% through bundle and query optimisation."
+      ],
+      "id": [
+        "Mengembangkan fitur custom, UI, dan integrasi langsung di Pterodactyl game panel bersama stack billing WeMX.",
+        "Membangun storefront PayloadCMS dan sync layer WeMX lewat custom endpoint supaya harga, kupon, dan pengumuman ter-update otomatis.",
+        "Memecah backend ke service Node.js dan React terpisah serta memangkas load time halaman sebesar 40% lewat optimasi bundle dan query."
+      ]
+    },
+    "tech": ["React", "Next.js", "TypeScript", "Node.js", "PostgreSQL", "PayloadCMS", "Pterodactyl"]
+  }
+]

@@ -1,0 +1,75 @@
+---
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/editorial.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — Muhammad Caesar Rifqi</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('mono-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch {}
+      })();
+    </script>
+    <style>
+      .notfound-wrap {
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 2rem 1.25rem;
+      }
+      .notfound-tile {
+        width: 100%;
+        max-width: 52ch;
+      }
+      .notfound-code {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.1;
+      }
+      .notfound-links {
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--rule);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+      }
+    </style>
+  </head>
+
+  <body style="padding:0">
+    <main class="notfound-wrap">
+      <section class="tile notfound-tile" aria-labelledby="nf-title">
+        <div class="tile-head">
+          <span class="faint">caesar.is-a.dev</span>
+          <span class="faint tnum">HTTP 404</span>
+        </div>
+
+        <h1 id="nf-title" class="notfound-code">404 // not found</h1>
+        <p class="muted" style="margin-top:0.75rem">
+          That route does not exist. Everything lives on the main page or the CV sheet.
+        </p>
+
+        <div class="notfound-links">
+          <a href="/">← home (en)</a>
+          <a href="/id/">beranda (id)</a>
+          <a href="/cv">cv</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

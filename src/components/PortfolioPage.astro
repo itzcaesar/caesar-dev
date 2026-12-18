@@ -1,0 +1,1430 @@
+---
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/jetbrains-mono/700.css';
+import '../styles/editorial.css';
+
+import { profile, emailHref } from '../data/profile';
+import projects from '../data/projects.json';
+import experience from '../data/experience.json';
+import skills from '../data/skills.json';
+import github from '../data/github.json';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isId = lang === 'id';
+const otherHref = isId ? '/' : '/id/';
+const canonical = new URL(isId ? '/id/' : '/', profile.site).href;
+const altEn = new URL('/', profile.site).href;
+const altId = new URL('/id/', profile.site).href;
+const ogImage = new URL('/og.png', profile.site).href;
+const pageTitle = 'Muhammad Caesar Rifqi — Software Engineer & Game Developer';
+const pageDesc = isId
+  ? 'Software engineer di Bandung, Indonesia — membangun web platform, backend infra, software native C++, dan game.'
+  : 'Software engineer in Bandung, Indonesia — full-stack web platforms, backend infrastructure, native C++ development, and interactive game systems.';
+
+/* Keep exact curated order from projects.json while pulling live star counts from github.json. */
+const ghRepoMap = new Map(github.repos.map((r) => [r.name.toLowerCase(), r]));
+const hydrateProject = (p: (typeof projects)[number]) => {
+  const live = p.repoName ? ghRepoMap.get(p.repoName.toLowerCase()) : undefined;
+  return {
+    ...p,
+    stars: live?.stars ?? p.stars,
+    repo: p.repo ?? live?.url ?? null,
+  };
+};
+
+const featured = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => a.order - b.order)
+  .map(hydrateProject);
+
+const archived = projects
+  .filter((p) => !p.featured)
+  .sort((a, b) => a.order - b.order)
+  .map(hydrateProject);
+
+const numFmt = new Intl.NumberFormat(isId ? 'id-ID' : 'en-US');
+const monthShort = new Intl.DateTimeFormat(isId ? 'id-ID' : 'en-US', {
+  month: 'short',
+  timeZone: 'UTC',
+});
+
+/* Compute month label positions along the commit grid as percentages so all weeks fit flush */
+const days = github.contributions.days;
+const totalCols = Math.ceil(days.length / 7);
+const monthMarkers: Array<{ label: string; leftPct: number }> = [];
+let lastMonth = -1;
+for (let i = 0; i < days.length; i += 7) {
+  const d = new Date(`${days[i]!.date}T00:00:00Z`);
+  const m = d.getUTCMonth();
+  const col = Math.floor(i / 7);
+  const pct = (col / totalCols) * 100;
+  if (m !== lastMonth) {
+    if (monthMarkers.length === 0 || pct - monthMarkers[monthMarkers.length - 1]!.leftPct >= 6.5) {
+      monthMarkers.push({ label: monthShort.format(d).toLowerCase(), leftPct: Number(pct.toFixed(2)) });
+    }
+    lastMonth = m;
+  }
+}
+
+const topLangs = github.languages.slice(0, 6);
+
+const stackGroups = [
+  { label: 'backend', cat: 'backend' },
+  { label: 'infra', cat: 'tools' },
+  { label: 'frontend', cat: 'frontend' },
+  { label: 'native/game', cat: 'game' },
+] as const;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  alternateName: profile.preferredName,
+  jobTitle: 'Software Engineer & Game Developer',
+  url: profile.site,
+  image: new URL('/avatar.png', profile.site).href,
+  email: `mailto:${profile.email}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: profile.location.city,
+    addressRegion: profile.location.region,
+    addressCountry: profile.location.country,
+  },
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: profile.university,
+  },
+  sameAs: [profile.socials[0].url],
+};
+
+const cmdItems = [
+  { label: isId ? 'pengalaman' : 'work', meta: '#work', href: '#work' },
+  { label: isId ? 'proyek' : 'projects', meta: '#projects', href: '#projects' },
+  { label: 'github', meta: '#github', href: '#github' },
+  { label: 'stack', meta: '#stack', href: '#stack' },
+  { label: isId ? 'kontak' : 'contact', meta: '#contact', href: '#contact' },
+  ...featured.map((p) => ({
+    label: p.name.toLowerCase(),
+    meta: p.site ? 'site' : 'code',
+    href: p.site ?? p.repo ?? '#projects',
+    external: true,
+  })),
+  { label: 'quill', meta: 'site', href: 'https://quill.itzcaesar.space/', external: true },
+  { label: isId ? 'ganti scene background' : 'next background scene', meta: 'key: n', action: 'scene' },
+  { label: isId ? 'ganti tema' : 'toggle theme', meta: 'key: t', action: 'theme' },
+  { label: isId ? 'toggle background ascii' : 'toggle ascii bg', meta: 'key: b', action: 'bg' },
+  { label: 'copy email', meta: 'action', action: 'copy' },
+  { label: 'preview cv (pdf)', meta: 'modal', action: 'cv' },
+  { label: 'download cv (en)', meta: 'pdf', href: '/cv-muhammad-caesar-rifqi-en.pdf', external: true },
+  { label: 'download cv (id)', meta: 'pdf', href: '/cv-muhammad-caesar-rifqi-id.pdf', external: true },
+  { label: isId ? 'switch to english' : 'baca dalam bahasa indonesia', meta: isId ? 'en' : 'id', href: otherHref },
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={altEn} />
+    <link rel="alternate" hreflang="id" href={altId} />
+    <link rel="alternate" hreflang="x-default" href={altEn} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- OpenGraph & Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDesc} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('mono-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.theme = saved;
+          }
+          const bg = localStorage.getItem('mono-bg');
+          if (bg === 'off') document.documentElement.dataset.bg = 'off';
+        } catch {}
+      })();
+    </script>
+  </head>
+
+  <body id="top">
+    <!-- Full-screen auto-morphing monochrome ASCII backdrop -->
+    <canvas class="ascii-bg" data-ascii-bg aria-hidden="true"></canvas>
+
+    <!-- Minimal Floating Monochrome Topbar -->
+    <header class="topbar no-print">
+      <div class="topbar-inner">
+        <a href="#top" class="topbar-brand">caesar</a>
+
+        <nav class="topbar-nav" aria-label="Sections">
+          <a href="#work" data-nav="work">{isId ? 'pengalaman' : 'work'}</a>
+          <a href="#projects" data-nav="projects">{isId ? 'proyek' : 'projects'}</a>
+          <a href="#github" data-nav="github">github</a>
+          <a href="#stack" data-nav="stack">stack</a>
+          <a href="#contact" data-nav="contact">{isId ? 'kontak' : 'contact'}</a>
+        </nav>
+
+        <div class="topbar-tools">
+          <button type="button" data-cmd-open aria-label="Search or jump to section">
+            <span class="lbl-desktop">[search]</span>
+            <span class="lbl-mobile">[menu]</span>
+          </button>
+          <a href={otherHref} hreflang={isId ? 'en' : 'id'}>[{isId ? 'en' : 'id'}]</a>
+          <button type="button" data-bg-btn>[motion: on]</button>
+          <button type="button" data-theme-btn>[light]</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Widened Monochrome Bento Grid -->
+    <main class="bento">
+      <!-- Tile 1: Identity & Intro -->
+      <section class="tile tile-hero" aria-label="Profile">
+        <div>
+          <div class="hero-top">
+            <div class="hero-identity">
+              <h1 class="site-name">{profile.name.toLowerCase()}</h1>
+              <p class="muted">software engineer &amp; game developer</p>
+              <p class="faint tnum hero-loc">
+                bandung, id · <time data-clock>--:--</time> wib
+              </p>
+            </div>
+            <img
+              src="/avatar.png"
+              alt={profile.name}
+              class="hero-avatar"
+              width="58"
+              height="58"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          <p class="bio">
+            {
+              isId
+                ? 'Mahasiswa Digital Creative Multimedia di Telkom University. Membangun aplikasi web dan backend infra yang cepat serta reliable, software native C++, dan game interaktif.'
+                : 'Digital Creative Multimedia student at Telkom University. I build fast, reliable web applications and backend systems, native C++ software, and interactive games.'
+            }
+          </p>
+
+          <p class="now-line">
+            <span class="faint">{isId ? 'sedang dikerjakan:' : 'currently:'}</span>{' '}
+            {isId ? '' : 'building '}
+            <a href="https://itzcaesar.github.io/OpenMix/" target="_blank" rel="noopener">OpenMix</a>,{' '}
+            <a href="https://alstore.space" target="_blank" rel="noopener">AL-Store</a> &amp;{' '}
+            <a href="https://quill.itzcaesar.space/" target="_blank" rel="noopener">Quill</a>.
+          </p>
+
+          <p class="now-line" style="margin-top:0.35rem">
+            <span class="faint">{isId ? 'status:' : 'open to:'}</span>{' '}
+            {isId ? 'magang, full-time & freelance.' : 'internships, full-time & freelance roles.'}
+          </p>
+        </div>
+
+        <div class="links no-print">
+          <div class="links-row">
+            <a href={profile.socials[0].url} target="_blank" rel="me noopener">github</a>
+            <a href={emailHref}>email</a>
+            <button type="button" data-copy={profile.email}>copy email</button>
+            <button type="button" data-cv-open data-cv-lang={lang}>preview cv</button>
+          </div>
+          <div class="links-row">
+            <a href="/cv-muhammad-caesar-rifqi-en.pdf" download>pdf (en)</a>
+            <a href="/cv-muhammad-caesar-rifqi-id.pdf" download>pdf (id)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tile 2: Work Experience -->
+      <section id="work" class="tile tile-work">
+        <div class="tile-head">
+          <h2>{isId ? 'pengalaman' : 'work'}</h2>
+          <span class="faint tnum">
+            {experience[0]?.start.replace('-', '.')}–{experience[0]?.end ? String(experience[0].end).replace('-', '.') : isId ? 'sekarang' : 'now'}
+          </span>
+        </div>
+
+        {
+          experience.map((job) => (
+            <div>
+              <div class="entry-head">
+                <div class="entry-title">
+                  {job.companyUrl ? (
+                    <a href={job.companyUrl} target="_blank" rel="noopener">
+                      {job.company}
+                    </a>
+                  ) : (
+                    job.company
+                  )}
+                  <span class="muted"> — {job.role[lang]}</span>
+                </div>
+              </div>
+              <p class="entry-body">{job.summary[lang]}</p>
+              <ul class="entry-bullets">
+                {job.highlights[lang].map((line) => (
+                  <li>- {line}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+
+        <div class="edu-strip">
+          <div class="edu-row">
+            <span>
+              <strong>Telkom University</strong>
+              <span class="muted"> — D4 {isId ? 'Teknologi Rekayasa Multimedia' : 'Digital Creative Multimedia'}</span>
+            </span>
+            <span class="faint tnum">2025–{isId ? 'sekarang' : 'now'}</span>
+          </div>
+          <div class="edu-row">
+            <span>
+              <strong>Bronze Medal, ISTEC 2024</strong>
+              <span class="muted"> — International Engineering Competition</span>
+            </span>
+            <span class="faint tnum">2024</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tile 3: Selected Projects (2-Column Bento Sub-grid) -->
+      <section id="projects" class="tile tile-projects">
+        <div class="tile-head">
+          <h2>{isId ? 'proyek' : 'projects'}</h2>
+          <span class="faint tnum">{featured.length} {isId ? 'utama' : 'featured'}</span>
+        </div>
+
+        <ul class="proj-grid">
+          {
+            featured.map((p) => {
+              const notes = p.notes?.[lang] ?? [];
+              return (
+                <li class="proj-cell">
+                  <div class="proj-head">
+                    <span class="proj-name">
+                      {p.name}
+                      {p.stars > 0 && <span class="muted tnum"> ★{p.stars}</span>}
+                    </span>
+                    <span class="proj-links">
+                      {notes.length > 0 && (
+                        <button
+                          type="button"
+                          class="no-print"
+                          data-note-btn={`notes-${p.id}`}
+                          aria-expanded="false"
+                          aria-controls={`notes-${p.id}`}
+                        >
+                          {isId ? 'detail' : 'notes'}
+                        </button>
+                      )}
+                      {p.site && (
+                        <a href={p.site} target="_blank" rel="noopener">
+                          site
+                        </a>
+                      )}
+                      {p.repo && (
+                        <a href={p.repo} target="_blank" rel="noopener">
+                          code
+                        </a>
+                      )}
+                    </span>
+                  </div>
+                  <p class="proj-desc">{p.summary[lang]}</p>
+                  <p class="proj-tags">{p.tags.join(' · ')}</p>
+
+                  {notes.length > 0 && (
+                    <ul id={`notes-${p.id}`} class="proj-notes" hidden>
+                      {notes.map((line) => (
+                        <li>- {line}</li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })
+          }
+        </ul>
+
+        {
+          archived.length > 0 && (
+            <details class="no-print">
+              <summary>
+                + {archived.length} {isId ? 'proyek lain' : 'more projects'}
+              </summary>
+              <ul class="archive">
+                {archived.map((p) => (
+                  <li class="archive-item">
+                    <div class="proj-head">
+                      <strong>{p.name}</strong>
+                      <span class="proj-links">
+                        {p.site && (
+                          <a href={p.site} target="_blank" rel="noopener">
+                            site
+                          </a>
+                        )}
+                        {p.repo && (
+                          <a href={p.repo} target="_blank" rel="noopener">
+                            code
+                          </a>
+                        )}
+                      </span>
+                    </div>
+                    <span class="muted" style="font-size:0.88rem">{p.summary[lang]}</span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        }
+      </section>
+
+      <!-- Tile 4: GitHub Telemetry -->
+      <section id="github" class="tile tile-github">
+        <div class="tile-head">
+          <h2>github</h2>
+          <a href={profile.socials[0].url} target="_blank" rel="me noopener" class="faint">
+            @itzcaesar
+          </a>
+        </div>
+
+        <div class="gh-summary tnum">
+          <span>
+            {numFmt.format(github.contributions.total)} commits · {github.publicRepos} repos ·{' '}
+            {github.stars} stars · {github.followers} followers
+          </span>
+        </div>
+
+        <div class="gh-block heat-box">
+          <div class="heat-scroll">
+            <div class="heat-wrap">
+              <div class="heat-months" aria-hidden="true">
+                {
+                  monthMarkers.map((m) => (
+                    <span class="heat-month" style={`left:${m.leftPct}%`}>
+                      {m.label}
+                    </span>
+                  ))
+                }
+              </div>
+
+              <div
+                class="heat-grid"
+                data-heat-grid
+                role="img"
+                aria-label={`${github.contributions.total} GitHub contributions in the last 12 months`}
+              >
+                {
+                  days.map((day) => (
+                    <span
+                      class="heat-cell"
+                      data-level={day.level}
+                      data-date={day.date}
+                      data-count={day.count}
+                    />
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="heat-foot tnum">
+            <span data-heat-readout data-default={isId ? `update ${github.syncedAt}` : `synced ${github.syncedAt}`}>
+              {isId ? `update ${github.syncedAt}` : `synced ${github.syncedAt}`}
+            </span>
+            <span class="heat-legend" aria-hidden="true">
+              <span>less</span>
+              <span class="heat-cell" data-level="0"></span>
+              <span class="heat-cell" data-level="1"></span>
+              <span class="heat-cell" data-level="2"></span>
+              <span class="heat-cell" data-level="3"></span>
+              <span class="heat-cell" data-level="4"></span>
+              <span>more</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="gh-block">
+          <div class="gh-subhead">
+            <span>languages</span>
+          </div>
+          <ul class="lang-list tnum">
+            {
+              topLangs.map((l) => (
+                <li class="lang-row">
+                  <span>{l.name}</span>
+                  <span class="lang-track" aria-hidden="true">
+                    <span class="lang-fill" style={`width:${Math.max(l.share, 1.5)}%`} />
+                  </span>
+                  <span class="muted" style="text-align:right">
+                    {l.share.toFixed(1)}%
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <!-- Right Column: Stack + Contact Bento Tiles -->
+      <div class="bento-right-col">
+        <section id="stack" class="tile tile-stack">
+          <div class="tile-head">
+            <h2>stack</h2>
+            <span class="faint tnum">{skills.length} tools</span>
+          </div>
+          <ul class="stack-list">
+            {
+              stackGroups.map((g) => (
+                <li class="stack-row">
+                  <span class="muted">{g.label}</span>
+                  <span>
+                    {skills
+                      .filter((s) => s.category === g.cat)
+                      .map((s) => s.name)
+                      .join(', ')}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        <section id="contact" class="tile">
+          <div class="tile-head">
+            <h2>{isId ? 'kontak' : 'contact'}</h2>
+            <span class="faint">{isId ? 'tersedia' : 'available'}</span>
+          </div>
+          <p class="muted">
+            {
+              isId
+                ? 'Terbuka untuk role software engineer, backend, maupun game dev (magang, full-time, atau freelance). Paling cepat lewat email:'
+                : 'Open to software engineering, backend, and game development roles (internships, full-time, or contract). Fastest way to reach me:'
+            }
+          </p>
+          <p style="margin-top:0.45rem">
+            <a href={emailHref}>{profile.email}</a>
+          </p>
+          <div class="contact-links no-print">
+            <a href={emailHref}>{isId ? 'kirim email' : 'send email'}</a>
+            <button type="button" data-copy={profile.email}>copy email</button>
+            <button type="button" data-cv-open data-cv-lang={lang}>preview cv</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Footer Tile -->
+      <footer class="tile tile-footer">
+        <div class="foot-row">
+          <span>© 2026 {profile.name.toLowerCase()} · {isId ? 'tanpa tracking · tanpa cookie' : 'no tracking · no cookies'}</span>
+          <span class="no-print" style="display:flex;gap:1.1rem;flex-wrap:wrap">
+            <span>keys: / jump · j/k move · n scene · t theme · b bg</span>
+            <button type="button" class="tnum" data-scene-btn title="Switch background scene (key: n)">
+              [01/03 ridge]
+            </button>
+          </span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- In-Page CV / PDF Preview Modal -->
+    <dialog class="cv-modal no-print" data-cv-modal aria-label="CV Preview">
+      <div class="cv-modal-bar">
+        <div class="cv-modal-group">
+          <strong style="color:var(--ink)">cv.pdf</strong>
+          <button type="button" data-cv-switch="en" aria-pressed={lang === 'en' ? 'true' : 'false'}>
+            [en]
+          </button>
+          <button type="button" data-cv-switch="id" aria-pressed={lang === 'id' ? 'true' : 'false'}>
+            [id]
+          </button>
+        </div>
+        <div class="cv-modal-group">
+          <a href={isId ? '/id/cv' : '/cv'} data-cv-page-link>[open page]</a>
+          <a
+            href={isId ? '/cv-muhammad-caesar-rifqi-id.pdf' : '/cv-muhammad-caesar-rifqi-en.pdf'}
+            download
+            data-cv-dl-link
+          >
+            [download pdf]
+          </a>
+          <button type="button" data-cv-close>[esc]</button>
+        </div>
+      </div>
+      <iframe
+        class="cv-modal-frame"
+        data-cv-frame
+        title="CV PDF Preview"
+      ></iframe>
+    </dialog>
+
+    <!-- Custom Monochrome ASCII Cursor (desktop fine pointers) -->
+    <span class="ascii-cursor-trail no-print" data-cursor-trail aria-hidden="true">·</span>
+    <span class="ascii-cursor no-print" data-cursor aria-hidden="true">+</span>
+
+    <!-- Minimal Monochrome Quick-Jump Dialog -->
+    <dialog class="cmd no-print" data-cmd aria-label="Quick navigation">
+      <div class="cmd-head">
+        <span class="faint">&gt;</span>
+        <input
+          type="text"
+          class="cmd-input"
+          data-cmd-input
+          placeholder={isId ? 'cari section, proyek, atau aksi...' : 'jump to section or action...'}
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <ul class="cmd-list" role="listbox">
+        {
+          cmdItems.map((item, idx) => (
+            <li role="presentation">
+              <button
+                type="button"
+                class="cmd-opt"
+                role="option"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-cmd-opt
+                data-label={item.label.toLowerCase()}
+                data-href={'href' in item ? item.href : ''}
+                data-external={'external' in item && item.external ? 'true' : ''}
+                data-action={'action' in item ? item.action : ''}
+              >
+                <span>{item.label}</span>
+                <span class="faint">{item.meta}</span>
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="cmd-foot">[↑↓] select · [↵] open · [esc] close</div>
+    </dialog>
+
+    <script>
+      const root = document.documentElement;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* Live Bandung clock (WIB / UTC+7) */
+      const clockEl = document.querySelector<HTMLTimeElement>('[data-clock]');
+      const tickClock = () => {
+        if (!clockEl) return;
+        clockEl.textContent = new Intl.DateTimeFormat('en-GB', {
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+          timeZone: 'Asia/Jakarta',
+        }).format(new Date());
+      };
+      tickClock();
+      setInterval(tickClock, 15000);
+
+      /* Theme toggle */
+      const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-btn]');
+      const isDarkNow = () => {
+        if (root.dataset.theme === 'dark') return true;
+        if (root.dataset.theme === 'light') return false;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      };
+      const syncThemeLabel = () => {
+        if (themeBtn) themeBtn.textContent = isDarkNow() ? '[light]' : '[dark]';
+      };
+      const toggleTheme = () => {
+        const next = isDarkNow() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('mono-theme', next);
+        } catch {}
+        syncThemeLabel();
+      };
+      syncThemeLabel();
+      themeBtn?.addEventListener('click', toggleTheme);
+
+      /* Background ASCII toggle */
+      const bgBtn = document.querySelector<HTMLButtonElement>('[data-bg-btn]');
+      const syncBgLabel = () => {
+        if (bgBtn) bgBtn.textContent = root.dataset.bg === 'off' ? '[motion: off]' : '[motion: on]';
+      };
+      const toggleBg = () => {
+        const nextOff = root.dataset.bg !== 'off';
+        if (nextOff) root.dataset.bg = 'off';
+        else delete root.dataset.bg;
+        try {
+          localStorage.setItem('mono-bg', nextOff ? 'off' : 'on');
+        } catch {}
+        syncBgLabel();
+      };
+      syncBgLabel();
+      bgBtn?.addEventListener('click', toggleBg);
+
+      /* Inline expandable project notes */
+      document.querySelectorAll<HTMLButtonElement>('[data-note-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = document.getElementById(btn.dataset.noteBtn ?? '');
+          if (!panel) return;
+          const opening = panel.hidden;
+          panel.hidden = !opening;
+          btn.setAttribute('aria-expanded', String(opening));
+        });
+      });
+
+      /* Scroll-spy & Bento Tile Highlight for floating topbar */
+      const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+      const sections = ['work', 'projects', 'github', 'stack', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter((el): el is HTMLElement => Boolean(el));
+
+      let focusTimer = 0;
+      const focusTile = (targetId: string) => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === targetId));
+        sections.forEach((s) => s.classList.remove('is-focused'));
+        el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        void el.offsetWidth;
+        el.classList.add('is-focused');
+        window.clearTimeout(focusTimer);
+        focusTimer = window.setTimeout(() => el.classList.remove('is-focused'), 1400);
+      };
+
+      navLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          const id = link.dataset.nav;
+          if (!id) return;
+          e.preventDefault();
+          focusTile(id);
+          history.replaceState(null, '', `#${id}`);
+        });
+      });
+
+      const spy = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const id = entry.target.id;
+            navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === id));
+          }
+        },
+        { rootMargin: '-20% 0px -70% 0px' },
+      );
+      sections.forEach((s) => spy.observe(s));
+
+      /* Copy email & Print CV (works for both Hero and Contact buttons) */
+      const copyBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-copy]')];
+      const copyEmail = async (trigger?: HTMLButtonElement) => {
+        const val = trigger?.dataset.copy ?? copyBtns[0]?.dataset.copy ?? 'muhammadcaesarrifqi@gmail.com';
+        try {
+          await navigator.clipboard.writeText(val);
+          const targets = trigger ? [trigger] : copyBtns;
+          targets.forEach((btn) => {
+            const prev = btn.textContent;
+            btn.textContent = 'copied';
+            setTimeout(() => {
+              if (prev) btn.textContent = prev;
+            }, 1500);
+          });
+        } catch {}
+      };
+      copyBtns.forEach((btn) => btn.addEventListener('click', () => copyEmail(btn)));
+      document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+
+      /* Commit cell hover readout */
+      const heatGrid = document.querySelector<HTMLElement>('[data-heat-grid]');
+      const heatReadout = document.querySelector<HTMLElement>('[data-heat-readout]');
+      if (heatGrid && heatReadout) {
+        const fallback = heatReadout.dataset.default ?? '';
+        heatGrid.addEventListener('pointerover', (e) => {
+          const cell = (e.target as HTMLElement).closest<HTMLElement>('.heat-cell');
+          if (!cell || !cell.dataset.date) return;
+          const count = Number(cell.dataset.count ?? 0);
+          heatReadout.textContent = `${cell.dataset.date} · ${count} ${count === 1 ? 'commit' : 'commits'}`;
+        });
+        heatGrid.addEventListener('pointerleave', () => {
+          heatReadout.textContent = fallback;
+        });
+      }
+
+      /* Full-Screen Touch & Cursor-Reactive Auto-Morphing Monochrome ASCII Backdrop */
+      const canvas = document.querySelector<HTMLCanvasElement>('[data-ascii-bg]');
+      const sceneBtn = document.querySelector<HTMLButtonElement>('[data-scene-btn]');
+      const SCENE_NAMES = ['01/03 ridge', '02/03 silk', '03/03 topo'] as const;
+      let skipScene = () => {};
+      let spawnRipple = (_x: number, _y: number, _power = 1) => {};
+
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        const CELL_W = 10;
+        const CELL_H = 17;
+        const CYCLE_SEC = 16;
+        const FADE_SEC = 3.5;
+        const isCoarsePointer = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+        interface Ripple {
+          x: number;
+          y: number;
+          born: number;
+          power: number;
+        }
+        const ripples: Ripple[] = [];
+
+        let cols = 0;
+        let rows = 0;
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let mx = -9999;
+        let my = -9999;
+        let smx = -9999;
+        let smy = -9999;
+        let prevX = -9999;
+        let prevY = -9999;
+        let pointerEnergy = 0;
+        let elapsed = 0;
+        let lastSceneLabel = -1;
+
+        const resize = () => {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          cols = Math.ceil(width / CELL_W);
+          rows = Math.ceil(height / CELL_H);
+        };
+
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        spawnRipple = (x: number, y: number, power = 1) => {
+          ripples.push({ x, y, born: elapsed, power });
+          if (ripples.length > 6) ripples.shift();
+        };
+
+        const updatePointer = (x: number, y: number, isTouch = false) => {
+          mx = x;
+          my = y;
+          if (smx < -1000) {
+            smx = x;
+            smy = y;
+          }
+          if (prevX > -1000) {
+            const speed = Math.hypot(x - prevX, y - prevY);
+            pointerEnergy = Math.min(0.9, pointerEnergy + speed * (isTouch ? 0.018 : 0.006));
+            if (isTouch && speed > 22) spawnRipple(x, y, 0.45);
+          }
+          prevX = x;
+          prevY = y;
+        };
+
+        window.addEventListener(
+          'pointermove',
+          (e) => updatePointer(e.clientX, e.clientY, e.pointerType === 'touch'),
+          { passive: true },
+        );
+        // Touch shockwaves only on touch / mobile view so desktop clicks stay calm
+        window.addEventListener(
+          'pointerdown',
+          (e) => {
+            const isTouch = e.pointerType === 'touch' || isCoarsePointer;
+            updatePointer(e.clientX, e.clientY, isTouch);
+            if (isTouch) spawnRipple(e.clientX, e.clientY, 0.9);
+          },
+          { passive: true },
+        );
+        window.addEventListener(
+          'touchstart',
+          (e) => {
+            const t = e.touches[0];
+            if (!t) return;
+            updatePointer(t.clientX, t.clientY, true);
+            spawnRipple(t.clientX, t.clientY, 0.9);
+          },
+          { passive: true },
+        );
+        window.addEventListener(
+          'touchmove',
+          (e) => {
+            const t = e.touches[0];
+            if (!t) return;
+            updatePointer(t.clientX, t.clientY, true);
+          },
+          { passive: true },
+        );
+        window.addEventListener(
+          'pointerleave',
+          () => {
+            mx = -9999;
+            my = -9999;
+            prevX = -9999;
+            prevY = -9999;
+          },
+          { passive: true },
+        );
+
+        const smoothstep = (x: number) => {
+          const c = Math.max(0, Math.min(1, x));
+          return c * c * (3 - 2 * c);
+        };
+
+        const fillMountains = (buf: Float32Array, chBuf: string[], t: number, scroll: number) => {
+          const drift = t * 0.14 + scroll * 0.18;
+          for (let r = 0; r < rows; r++) {
+            const v = r / Math.max(rows - 1, 1);
+            for (let c = 0; c < cols; c++) {
+              const u = c / Math.max(cols - 1, 1);
+              const idx = r * cols + c;
+
+              const r1 = 0.24 + Math.sin(u * 5.8 + drift) * 0.08 + Math.cos(u * 12.5 - drift * 0.5) * 0.035;
+              const r2 = 0.44 + Math.sin(u * 4.3 - drift * 1.1 + 1.2) * 0.09 + Math.cos(u * 9.8) * 0.03;
+              const r3 = 0.64 + Math.cos(u * 5.4 + drift * 1.5) * 0.08 + Math.sin(u * 14.5) * 0.025;
+              const r4 = 0.82 + Math.sin(u * 7.6 - drift * 2.0) * 0.04;
+
+              if (Math.abs(v - r1) < 0.016) {
+                buf[idx] = 0.72;
+                chBuf[idx] = '/';
+              } else if (Math.abs(v - r2) < 0.018) {
+                buf[idx] = 0.85;
+                chBuf[idx] = '^';
+              } else if (Math.abs(v - r3) < 0.02) {
+                buf[idx] = 0.92;
+                chBuf[idx] = '#';
+              } else if (Math.abs(v - r4) < 0.016) {
+                buf[idx] = 0.75;
+                chBuf[idx] = '~';
+              } else if (v > r3 && v < r4) {
+                if ((c + r) % 2 === 0) {
+                  buf[idx] = 0.48;
+                  chBuf[idx] = '/';
+                }
+              } else if (v > r2 && v < r3) {
+                if ((c + r) % 3 === 0) {
+                  buf[idx] = 0.36;
+                  chBuf[idx] = ':';
+                }
+              } else if (v > r1 && v < r2) {
+                if ((c + r) % 4 === 0) {
+                  buf[idx] = 0.26;
+                  chBuf[idx] = '·';
+                }
+              } else if (v >= r4) {
+                const w = Math.sin(u * 26 - t * 2.0 + r * 0.7);
+                if (w > 0.15) {
+                  buf[idx] = 0.44;
+                  chBuf[idx] = w > 0.68 ? '~' : '-';
+                }
+              } else {
+                const hash = Math.sin(c * 91.7 + r * 213.3) * 19432.1;
+                if (hash - Math.floor(hash) > 0.988) {
+                  buf[idx] = 0.35;
+                  chBuf[idx] = '·';
+                }
+              }
+            }
+          }
+        };
+
+        const fillSilkWaves = (buf: Float32Array, chBuf: string[], t: number, scroll: number) => {
+          const silkGlyphs = ['·', ':', '-', '~', '/', '+', '*', '#'];
+          for (let r = 0; r < rows; r++) {
+            const v = r / Math.max(rows - 1, 1);
+            for (let c = 0; c < cols; c++) {
+              const u = c / Math.max(cols - 1, 1);
+              const idx = r * cols + c;
+
+              const x = u * 5.2;
+              const y = v * 3.8 + scroll * 0.4;
+              const warpX = Math.sin(y * 1.4 + t * 0.42) * 0.9 + Math.cos(x * 0.9 - t * 0.28) * 0.6;
+              const warpY = Math.cos(x * 1.2 - t * 0.36) * 0.9 + Math.sin(y * 1.1 + t * 0.24) * 0.5;
+              const wave =
+                Math.sin((x + warpX) * 2.1 + (y + warpY) * 1.7 - t * 0.65) * 0.55 +
+                Math.cos((x - warpY) * 1.6 - (y + warpX) * 2.2 + t * 0.45) * 0.45;
+
+              const ridge = 1 - Math.abs(wave);
+              if (ridge > 0.58) {
+                const norm = Math.pow((ridge - 0.58) / 0.42, 1.25);
+                buf[idx] = Math.min(1, 0.22 + norm * 0.78);
+                chBuf[idx] = silkGlyphs[Math.min(silkGlyphs.length - 1, Math.floor(norm * silkGlyphs.length))]!;
+              }
+            }
+          }
+        };
+
+        const fillTopography = (buf: Float32Array, chBuf: string[], t: number, scroll: number) => {
+          const topoGlyphs = ['·', '.', ':', '-', '~', '+', '/'];
+          for (let r = 0; r < rows; r++) {
+            const v = r / Math.max(rows - 1, 1);
+            for (let c = 0; c < cols; c++) {
+              const u = c / Math.max(cols - 1, 1);
+              const idx = r * cols + c;
+
+              const sx = u * 6.4;
+              const sy = v * 4.8 + scroll * 0.5;
+              const h1 = Math.sin(sx + t * 0.32 + Math.cos(sy * 0.9 - t * 0.2));
+              const h2 = Math.cos(sy - t * 0.26 + Math.sin(sx * 0.78 + t * 0.18));
+              const h3 = Math.sin((sx - sy) * 0.75 + t * 0.15) * 0.55;
+              const field = (h1 + h2 + h3) * 0.45;
+              const band = Math.abs((((field * 2.6) % 1) + 1) % 1 - 0.5) * 2;
+              if (band > 0.48) {
+                const norm = (band - 0.48) / 0.52;
+                buf[idx] = Math.min(1, 0.2 + norm * 0.72);
+                chBuf[idx] = topoGlyphs[Math.min(topoGlyphs.length - 1, Math.floor(norm * topoGlyphs.length))]!;
+              }
+            }
+          }
+        };
+
+        const renderScene = (sceneIdx: number, buf: Float32Array, chBuf: string[], t: number, scroll: number) => {
+          buf.fill(0);
+          chBuf.fill(' ');
+          const s = ((sceneIdx % 3) + 3) % 3;
+          if (s === 0) fillMountains(buf, chBuf, t, scroll);
+          else if (s === 1) fillSilkWaves(buf, chBuf, t, scroll);
+          else fillTopography(buf, chBuf, t, scroll);
+        };
+
+        let bufA = new Float32Array(0);
+        let chA: string[] = [];
+        let bufB = new Float32Array(0);
+        let chB: string[] = [];
+
+        const ensureBuffers = () => {
+          const n = cols * rows;
+          if (bufA.length !== n) {
+            bufA = new Float32Array(n);
+            chA = new Array<string>(n).fill(' ');
+            bufB = new Float32Array(n);
+            chB = new Array<string>(n).fill(' ');
+          }
+        };
+
+        const WAKE_CHARS = ['·', ':', '-', '~', '+', '*', '#'];
+
+        const drawFrame = (sec: number) => {
+          if (!ctx || root.dataset.bg === 'off') return;
+          ensureBuffers();
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          // Prune expired ripples
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            if (sec - ripples[i]!.born > 2.1) ripples.splice(i, 1);
+          }
+
+          const rgb = getComputedStyle(root).getPropertyValue('--ascii-rgb').trim() || '229, 229, 229';
+          const dark = isDarkNow();
+          const maxAlpha = dark ? 0.36 : 0.28;
+          const scrollShift = window.scrollY * 0.0014;
+
+          const scenePos = sec / CYCLE_SEC;
+          const currentScene = Math.floor(scenePos) % 3;
+          const nextScene = (currentScene + 1) % 3;
+          const localTime = sec % CYCLE_SEC;
+          const blend =
+            localTime > CYCLE_SEC - FADE_SEC
+              ? smoothstep((localTime - (CYCLE_SEC - FADE_SEC)) / FADE_SEC)
+              : 0;
+
+          if (sceneBtn && currentScene !== lastSceneLabel) {
+            lastSceneLabel = currentScene;
+            sceneBtn.textContent = `[${SCENE_NAMES[currentScene]}]`;
+          }
+
+          renderScene(currentScene, bufA, chA, sec, scrollShift);
+          if (blend > 0) {
+            renderScene(nextScene, bufB, chB, sec, scrollShift);
+          }
+
+          ctx.font = '400 11px "JetBrains Mono", ui-monospace, monospace';
+          ctx.textBaseline = 'top';
+
+          if (mx > -1000) {
+            smx += (mx - smx) * 0.14;
+            smy += (my - smy) * 0.14;
+          }
+          pointerEnergy *= 0.92;
+
+          for (let r = 0; r < rows; r++) {
+            const py = r * CELL_H;
+            for (let c = 0; c < cols; c++) {
+              const px = c * CELL_W;
+              const o = r * cols + c;
+
+              let val = bufA[o]!;
+              let ch = chA[o]!;
+              if (blend > 0) {
+                const vA = val * (1 - blend);
+                const vB = bufB[o]! * blend;
+                if (vB > vA) {
+                  val = vB;
+                  ch = chB[o]!;
+                } else {
+                  val = vA;
+                }
+              }
+
+              // Subtle cursor hover glow (gentler on desktop, richer wake on mobile touch)
+              let boost = 0;
+              if (mx > -1000) {
+                const dist = Math.hypot(px - smx, py - smy);
+                const radius = isCoarsePointer ? 175 + pointerEnergy * 60 : 140;
+                if (dist < radius) {
+                  const falloff = 1 - dist / radius;
+                  if (isCoarsePointer) {
+                    const ring = Math.sin(dist * 0.075 - sec * 3.0) * 0.5 + 0.5;
+                    const wake = falloff * falloff * (0.38 + pointerEnergy * 0.35) * (0.4 + ring * 0.6);
+                    boost += wake * 0.32;
+                    if (wake > val * 0.85) {
+                      val = Math.max(val, wake);
+                      ch = WAKE_CHARS[Math.min(WAKE_CHARS.length - 1, Math.floor(wake * WAKE_CHARS.length))]!;
+                    }
+                  } else {
+                    boost += falloff * falloff * 0.14;
+                  }
+                }
+              }
+
+              // Expanding touch shockwave ripples (mobile/touch only)
+              for (let k = 0; k < ripples.length; k++) {
+                const rp = ripples[k]!;
+                const age = sec - rp.born;
+                const waveR = age * 240;
+                const dist = Math.hypot(px - rp.x, py - rp.y);
+                const band = Math.abs(dist - waveR);
+                if (band < 44) {
+                  const fade = Math.max(0, 1 - age / 2.0) * rp.power;
+                  const crest = (1 - band / 44) * fade;
+                  boost += crest * 0.45;
+                  if (crest > 0.22) {
+                    val = Math.max(val, crest);
+                    ch = crest > 0.72 ? '#' : crest > 0.52 ? '*' : crest > 0.34 ? '+' : '~';
+                  }
+                }
+              }
+
+              if (val < 0.05 || ch === ' ') continue;
+              const alpha = Math.min(0.62, val * maxAlpha + boost);
+              ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+              ctx.fillText(ch, px, py);
+            }
+          }
+        };
+
+        skipScene = () => {
+          const next = Math.floor(elapsed / CYCLE_SEC) + 1;
+          elapsed = next * CYCLE_SEC + 0.05;
+          drawFrame(elapsed);
+        };
+
+        sceneBtn?.addEventListener('click', skipScene);
+
+        let lastTs = performance.now();
+        let lastDraw = 0;
+        const tick = (now: number) => {
+          if (!document.hidden && now - lastDraw >= 50) {
+            const dt = Math.min(0.1, (now - lastTs) / 1000);
+            lastTs = now;
+            lastDraw = now;
+            if (!reduceMotion) elapsed += dt * 0.48;
+            drawFrame(elapsed);
+          }
+          if (!reduceMotion) requestAnimationFrame(tick);
+        };
+
+        drawFrame(0.5);
+        if (!reduceMotion) requestAnimationFrame(tick);
+      }
+
+      /* In-Page CV / PDF Preview Modal */
+      const cvModal = document.querySelector<HTMLDialogElement>('[data-cv-modal]');
+      const cvFrame = document.querySelector<HTMLIFrameElement>('[data-cv-frame]');
+      const cvSwitchBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-cv-switch]')];
+      const cvPageLink = document.querySelector<HTMLAnchorElement>('[data-cv-page-link]');
+      const cvDlLink = document.querySelector<HTMLAnchorElement>('[data-cv-dl-link]');
+
+      const setCvLang = (targetLang: 'en' | 'id') => {
+        const pdfUrl =
+          targetLang === 'id'
+            ? '/cv-muhammad-caesar-rifqi-id.pdf'
+            : '/cv-muhammad-caesar-rifqi-en.pdf';
+        const pageUrl = targetLang === 'id' ? '/id/cv' : '/cv';
+        if (cvFrame) cvFrame.src = `${pageUrl}?embed=1`;
+        if (cvPageLink) cvPageLink.href = pageUrl;
+        if (cvDlLink) cvDlLink.href = pdfUrl;
+        cvSwitchBtns.forEach((b) =>
+          b.setAttribute('aria-pressed', String(b.dataset.cvSwitch === targetLang)),
+        );
+      };
+
+      const syncModalCursor = () => {
+        const anyOpen = Boolean(cvModal?.open || document.querySelector('dialog[data-cmd][open]'));
+        root.classList.toggle('modal-open', anyOpen);
+      };
+
+      const openCvModal = (targetLang?: 'en' | 'id') => {
+        if (!cvModal) return;
+        const initial: 'en' | 'id' =
+          targetLang ?? (document.documentElement.lang === 'id' ? 'id' : 'en');
+        setCvLang(initial);
+        cvModal.showModal();
+        syncModalCursor();
+      };
+
+      const closeCvModal = () => {
+        cvModal?.close();
+        if (cvFrame) cvFrame.removeAttribute('src');
+        syncModalCursor();
+      };
+
+      document.querySelectorAll<HTMLElement>('[data-cv-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const l = btn.dataset.cvLang === 'id' ? 'id' : 'en';
+          openCvModal(l);
+        });
+      });
+
+      cvSwitchBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setCvLang(btn.dataset.cvSwitch === 'id' ? 'id' : 'en');
+        });
+      });
+
+      document.querySelector('[data-cv-close]')?.addEventListener('click', closeCvModal);
+      cvModal?.addEventListener('click', (e) => {
+        if (e.target === cvModal) closeCvModal();
+      });
+      cvModal?.addEventListener('close', syncModalCursor);
+
+      /* Custom Monochrome ASCII Cursor (desktop fine pointers only) */
+      const cursorEl = document.querySelector<HTMLElement>('[data-cursor]');
+      const trailEl = document.querySelector<HTMLElement>('[data-cursor-trail]');
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      if (cursorEl && trailEl && finePointer) {
+        root.classList.add('has-ascii-cursor');
+        let cx = -100;
+        let cy = -100;
+        let tx = -100;
+        let ty = -100;
+        let visible = false;
+        let down = false;
+
+        const syncCursorGlyph = (target: EventTarget | null) => {
+          const el = target instanceof Element ? target : null;
+          if (!el) return;
+          if (el.tagName === 'IFRAME') {
+            cursorEl.classList.remove('is-visible');
+            trailEl.classList.remove('is-visible');
+            return;
+          }
+          if (visible) {
+            cursorEl.classList.add('is-visible');
+            trailEl.classList.add('is-visible');
+          }
+          const interactive = el.closest('a, button, summary, [role="button"]');
+          const textInput = el.closest('input, textarea');
+          if (down) {
+            cursorEl.textContent = '[*]';
+            cursorEl.classList.add('is-down');
+            cursorEl.classList.remove('is-hover');
+          } else if (textInput) {
+            cursorEl.textContent = '_';
+            cursorEl.classList.remove('is-hover', 'is-down');
+          } else if (interactive) {
+            const isExt =
+              interactive.tagName === 'A' &&
+              (interactive as HTMLAnchorElement).target === '_blank';
+            cursorEl.textContent = isExt ? '[↗]' : '[+]';
+            cursorEl.classList.add('is-hover');
+            cursorEl.classList.remove('is-down');
+          } else {
+            cursorEl.textContent = '+';
+            cursorEl.classList.remove('is-hover', 'is-down');
+          }
+        };
+
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+            cx = e.clientX;
+            cy = e.clientY;
+            if (!visible) {
+              tx = cx;
+              ty = cy;
+              visible = true;
+            }
+            cursorEl.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+            syncCursorGlyph(e.target);
+          },
+          { passive: true },
+        );
+
+        window.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+          down = true;
+          syncCursorGlyph(e.target);
+        });
+        window.addEventListener('pointerup', (e) => {
+          down = false;
+          syncCursorGlyph(e.target);
+        });
+        document.addEventListener('mouseleave', () => {
+          visible = false;
+          cursorEl.classList.remove('is-visible');
+          trailEl.classList.remove('is-visible');
+        });
+
+        const animateTrail = () => {
+          if (visible) {
+            tx += (cx - tx) * 0.2;
+            ty += (cy - ty) * 0.2;
+            trailEl.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) translate(-50%, -50%)`;
+          }
+          requestAnimationFrame(animateTrail);
+        };
+        requestAnimationFrame(animateTrail);
+      }
+
+      /* Minimal Quick-Jump Command Dialog (/ or Ctrl+K) + Keyboard Shortcuts */
+      const cmdDialog = document.querySelector<HTMLDialogElement>('[data-cmd]');
+      const cmdInput = document.querySelector<HTMLInputElement>('[data-cmd-input]');
+      const cmdOpts = [...document.querySelectorAll<HTMLButtonElement>('[data-cmd-opt]')];
+      let selIdx = 0;
+
+      const visibleOpts = () => cmdOpts.filter((o) => !o.parentElement?.hidden);
+      const setSelected = (idx: number) => {
+        const list = visibleOpts();
+        if (!list.length) return;
+        selIdx = (idx + list.length) % list.length;
+        list.forEach((el, i) => el.setAttribute('aria-selected', String(i === selIdx)));
+        list[selIdx]?.scrollIntoView({ block: 'nearest' });
+      };
+
+      const openCmd = () => {
+        if (!cmdDialog || !cmdInput) return;
+        cmdInput.value = '';
+        cmdOpts.forEach((o) => {
+          if (o.parentElement) o.parentElement.hidden = false;
+        });
+        setSelected(0);
+        cmdDialog.showModal();
+        syncModalCursor();
+        cmdInput.focus();
+      };
+
+      const runCmd = (opt: HTMLButtonElement) => {
+        cmdDialog?.close();
+        syncModalCursor();
+        const act = opt.dataset.action;
+        const href = opt.dataset.href;
+        if (act === 'scene') return skipScene();
+        if (act === 'theme') return toggleTheme();
+        if (act === 'bg') return toggleBg();
+        if (act === 'copy') return copyEmail();
+        if (act === 'cv') return openCvModal();
+        if (act === 'print') return window.print();
+        if (href) {
+          if (opt.dataset.external === 'true') window.open(href, '_blank', 'noopener');
+          else if (href.startsWith('#')) focusTile(href.slice(1));
+          else window.location.href = href;
+        }
+      };
+
+      document.querySelector('[data-cmd-open]')?.addEventListener('click', openCmd);
+      cmdDialog?.addEventListener('click', (e) => {
+        if (e.target === cmdDialog) cmdDialog.close();
+      });
+      cmdDialog?.addEventListener('close', syncModalCursor);
+      cmdOpts.forEach((o) => o.addEventListener('click', () => runCmd(o)));
+
+      cmdInput?.addEventListener('input', () => {
+        const q = cmdInput.value.trim().toLowerCase();
+        cmdOpts.forEach((o) => {
+          const ok = !q || (o.dataset.label ?? '').includes(q);
+          if (o.parentElement) o.parentElement.hidden = !ok;
+        });
+        setSelected(0);
+      });
+
+      cmdInput?.addEventListener('keydown', (e) => {
+        const list = visibleOpts();
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          setSelected(selIdx + 1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          setSelected(selIdx - 1);
+        } else if (e.key === 'Enter' && list[selIdx]) {
+          e.preventDefault();
+          runCmd(list[selIdx]!);
+        }
+      });
+
+      const sectionOrder = [document.getElementById('top'), ...sections].filter(
+        (el): el is HTMLElement => Boolean(el),
+      );
+
+      document.addEventListener('keydown', (e) => {
+        const el = e.target as HTMLElement | null;
+        const typing = el?.tagName === 'INPUT' || el?.tagName === 'TEXTAREA' || el?.isContentEditable;
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (cmdDialog?.open) cmdDialog.close();
+          else openCmd();
+          return;
+        }
+        if (typing || cmdDialog?.open || cvModal?.open) return;
+
+        const key = e.key.toLowerCase();
+        if (e.key === '/') {
+          e.preventDefault();
+          openCmd();
+        } else if (key === 't') {
+          toggleTheme();
+        } else if (key === 'b') {
+          toggleBg();
+        } else if (key === 'n') {
+          skipScene();
+        } else if (key === 'j' || key === 'k') {
+          const y = window.scrollY + 110;
+          let cur = 0;
+          sectionOrder.forEach((sec, i) => {
+            if (sec.offsetTop <= y) cur = i;
+          });
+          const next = key === 'j'
+            ? Math.min(sectionOrder.length - 1, cur + 1)
+            : Math.max(0, cur - 1);
+          sectionOrder[next]?.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,630 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
+import '@fontsource/jetbrains-mono/700.css';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isId = lang === 'id';
+const backHref = isId ? '/id/' : '/';
+const otherCvHref = isId ? '/cv' : '/id/cv';
+const pdfHref = isId ? '/cv-muhammad-caesar-rifqi-id.pdf' : '/cv-muhammad-caesar-rifqi-en.pdf';
+const otherPdfHref = isId ? '/cv-muhammad-caesar-rifqi-en.pdf' : '/cv-muhammad-caesar-rifqi-id.pdf';
+
+const copy = isId
+  ? {
+      title: 'CV — Muhammad Caesar Rifqi',
+      role: 'SOFTWARE ENGINEER',
+      location: 'Bandung, Indonesia',
+      summaryLabel: 'SUMMARY',
+      summary:
+        'Software Engineer dengan fokus pada pengembangan backend dan frontend, berpengalaman dalam membangun aplikasi yang efisien, scalable, dan berorientasi pada pengalaman pengguna. Menggabungkan pendekatan rekayasa perangkat lunak yang terstruktur dengan solusi teknis yang inovatif untuk mendukung kebutuhan produk dan bisnis.',
+      skillsLabel: 'SKILLS',
+      profLabel: 'Professional Skills',
+      techLabel: 'Technical Skills',
+      expLabel: 'PROFESSIONAL EXPERIENCE',
+      alRole: 'AL-Store, PT. Hyperion Teknologi Indonesia',
+      alSub: 'Software Engineer',
+      alPeriod: '2025 - 2026',
+      alBullets: [
+        'Mengelola dan mengoptimalkan infrastruktur server menggunakan Pterodactyl Panel untuk meningkatkan efisiensi deployment serta stabilitas sistem.',
+        'Mengimplementasikan dan menyesuaikan sistem otomatisasi penagihan melalui WemX menggunakan PHP guna meningkatkan manajemen transaksi dan otomatisasi layanan.',
+        'Mengembangkan landing page responsif menggunakan Next.js dan TypeScript dengan fokus pada optimasi performa dan peningkatan pengalaman pengguna.',
+      ],
+      istecTitle: 'Bronze Medal, International Engineering Competition (ISTEC) 2024',
+      istecSub: 'Mobile Application Developer',
+      istecPeriod: '2024 - 2024',
+      istecBullets: [
+        'Mengembangkan aplikasi edukatif berbasis mobile tentang anatomi dan geografi menggunakan Flutter dan Firebase sebagai backend, untuk meningkatkan literasi digital bagi anak-anak.',
+      ],
+      projLabel: 'PROJECTS',
+      midasTitle: 'Midas - Bot Trading Berbasis Machine Learning untuk XAUUSD',
+      midasPeriod: '2025 - 2026',
+      midasSub: 'Machine Learning Python dengan berbagai Model.',
+      midasBullets: [
+        'Otomatisasi eksekusi trading dan pengujian strategi.',
+        'Analisis data pasar dan pembuatan sinyal trading.',
+        'Pengembangan bot trading otomatis berbasis Machine Learning.',
+      ],
+      eduLabel: 'EDUCATION',
+      eduTitle: 'Telkom University — D4 Teknologi Rekayasa Multimedia',
+      eduPeriod: '2025 - 2026',
+      eduSub: 'Engineering University',
+      eduBullets: [
+        'Mempunyai pengalaman dalam pembuatan multimedia digital seperti website, aplikasi mobile dan game interactive.',
+      ],
+      addLabel: 'ADDITIONAL INFORMATION',
+      addLine: 'Languages: Bahasa, English.',
+      back: '← kembali',
+      download: 'unduh pdf (id)',
+      downloadOther: 'pdf (en)',
+      switchLang: '[en]',
+    }
+  : {
+      title: 'CV — Muhammad Caesar Rifqi',
+      role: 'SOFTWARE ENGINEER',
+      location: 'Bandung, Indonesia',
+      summaryLabel: 'SUMMARY',
+      summary:
+        'Software Engineer focused on backend and frontend development, experienced in building efficient, scalable, and user-centered applications. Combines a structured software engineering approach with innovative technical solutions to support product and business needs.',
+      skillsLabel: 'SKILLS',
+      profLabel: 'Professional Skills',
+      techLabel: 'Technical Skills',
+      expLabel: 'PROFESSIONAL EXPERIENCE',
+      alRole: 'AL-Store, PT. Hyperion Teknologi Indonesia',
+      alSub: 'Software Engineer',
+      alPeriod: '2025 - 2026',
+      alBullets: [
+        'Managed and optimized server infrastructure using Pterodactyl Panel to improve deployment efficiency and system stability.',
+        'Implemented and customized automated billing systems through WemX using PHP to improve transaction management and service automation.',
+        'Developed a responsive landing page using Next.js and TypeScript with a focus on performance optimization and user experience.',
+      ],
+      istecTitle: 'Bronze Medal, International Engineering Competition (ISTEC) 2024',
+      istecSub: 'Mobile Application Developer',
+      istecPeriod: '2024 - 2024',
+      istecBullets: [
+        'Developed an educational mobile application covering anatomy and geography using Flutter and Firebase as the backend to improve digital literacy for children.',
+      ],
+      projLabel: 'PROJECTS',
+      midasTitle: 'Midas - Machine Learning Trading Bot for XAUUSD',
+      midasPeriod: '2025 - 2026',
+      midasSub: 'Python Machine Learning with multiple models.',
+      midasBullets: [
+        'Automated trade execution and strategy testing.',
+        'Market data analysis and trading signal generation.',
+        'Development of an automated trading bot powered by Machine Learning.',
+      ],
+      eduLabel: 'EDUCATION',
+      eduTitle: 'Telkom University — D4 Teknologi Rekayasa Multimedia (Digital Creative Multimedia)',
+      eduPeriod: '2025 - 2026',
+      eduSub: 'Engineering University',
+      eduBullets: [
+        'Experienced in building digital multimedia products including websites, mobile applications, and interactive games.',
+      ],
+      addLabel: 'ADDITIONAL INFORMATION',
+      addLine: 'Languages: Bahasa, English.',
+      back: '← back',
+      download: 'download pdf (en)',
+      downloadOther: 'pdf (id)',
+      switchLang: '[id]',
+    };
+
+const profSkills = ['Problem Solving', 'System Design', 'Version Control', 'Clean Codebase'];
+const techSkills = [
+  'JavaScript',
+  'TypeScript',
+  'HTML',
+  'CSS',
+  'PHP',
+  'NodeJS',
+  'Git',
+  'Python',
+  'Next.js',
+  'Laravel',
+  'React',
+  'Bootstrap',
+  'Express',
+  'Tailwind CSS',
+  'GitHub',
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{copy.title}</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('mono-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.dataset.theme = saved;
+          }
+          if (new URLSearchParams(window.location.search).get('embed') === '1') {
+            document.documentElement.classList.add('is-embed');
+          }
+        } catch {}
+      })();
+    </script>
+    <style>
+      :root {
+        --bg: #f6f6f2;
+        --paper: #ffffff;
+        --ink: #111111;
+        --body: #262626;
+        --muted: #555555;
+        --rule: #d6d6d0;
+        --rule-strong: #111111;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --bg: #0c0c0c;
+          --paper: #111111;
+          --ink: #ededed;
+          --body: #c9c9c9;
+          --muted: #8e8e8e;
+          --rule: #262626;
+          --rule-strong: #ededed;
+        }
+      }
+
+      :root[data-theme='dark'] {
+        --bg: #0c0c0c;
+        --paper: #111111;
+        --ink: #ededed;
+        --body: #c9c9c9;
+        --muted: #8e8e8e;
+        --rule: #262626;
+        --rule-strong: #ededed;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      * {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      *::-webkit-scrollbar {
+        display: none;
+      }
+
+      html {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 13.5px;
+        line-height: 1.56;
+        font-variant-ligatures: none;
+        font-feature-settings: "liga" 0, "calt" 0;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      html.is-embed body {
+        padding: 1rem;
+      }
+      html.is-embed .toolbar {
+        display: none !important;
+      }
+
+      body {
+        margin: 0;
+        padding: 1.5rem 1.25rem 3.5rem;
+        background: var(--bg);
+        color: var(--ink);
+      }
+
+      a,
+      button {
+        font: inherit;
+        color: var(--ink);
+        background: none;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+        text-decoration: underline;
+        text-decoration-color: var(--muted);
+        text-underline-offset: 3px;
+      }
+      a:hover,
+      button:hover {
+        background: var(--ink);
+        color: var(--bg);
+        text-decoration: none;
+      }
+
+      .toolbar {
+        max-width: 816px;
+        margin: 0 auto 1rem;
+        padding: 0.65rem 1.2rem;
+        border: 1px solid var(--rule);
+        background: var(--paper);
+        font-family: var(--font-mono);
+        font-size: 0.88rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.65rem 1.25rem;
+      }
+
+      .toolbar-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .toolbar a,
+      .toolbar button {
+        text-decoration: none;
+        color: var(--muted);
+      }
+      .toolbar a:hover,
+      .toolbar button:hover {
+        color: var(--bg);
+      }
+      .toolbar .primary {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--muted);
+      }
+
+      /* Single-column ATS-safe editorial resume sheet */
+      .cv-sheet {
+        max-width: 816px;
+        margin: 0 auto;
+        padding: 2.75rem 3.1rem;
+        border: 1px solid var(--rule);
+        background: var(--paper);
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin: 0;
+      }
+
+      /* Header */
+      .cv-header {
+        padding-bottom: 1rem;
+        border-bottom: 1.5px solid var(--rule-strong);
+      }
+
+      .cv-name {
+        font-family: var(--font-mono);
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        line-height: 1.15;
+        color: var(--ink);
+      }
+
+      .cv-role {
+        margin-top: 0.3rem;
+        font-family: var(--font-mono);
+        font-size: 0.92rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+
+      .cv-contact {
+        margin-top: 0.65rem;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem 0.65rem;
+      }
+      .cv-contact a {
+        color: var(--ink);
+      }
+
+      /* Sections */
+      .cv-sec {
+        margin-top: 1.4rem;
+      }
+
+      .cv-sec-title {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+        color: var(--ink);
+        padding-bottom: 0.32rem;
+        margin-bottom: 0.7rem;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .cv-prose {
+        color: var(--body);
+        font-size: 0.96rem;
+        line-height: 1.64;
+      }
+
+      /* Strictly single-column linear Skills block (100% ATS safe) */
+      .skill-lines {
+        display: grid;
+        gap: 0.45rem;
+        font-size: 0.95rem;
+        color: var(--body);
+        line-height: 1.58;
+      }
+
+      .skill-label {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* Experience / Projects / Education entries */
+      .cv-entry + .cv-entry {
+        margin-top: 1.15rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--rule);
+      }
+
+      .cv-entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+      }
+
+      .cv-entry-title {
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .cv-entry-date {
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--muted);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .cv-entry-sub {
+        margin-top: 0.18rem;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+
+      /* Standard semantic UL bullets for flawless ATS parsing */
+      .cv-bullets {
+        margin-top: 0.5rem;
+        padding-left: 1.25rem;
+        list-style: disc;
+        display: grid;
+        gap: 0.38rem;
+        font-size: 0.95rem;
+        color: var(--body);
+        line-height: 1.58;
+      }
+
+      /* Exact A4 Single-Page Print / ATS Vector PDF Styling */
+      @page {
+        size: A4 portrait;
+        margin: 14mm 15mm 14mm 15mm;
+      }
+
+      @media print {
+        :root,
+        :root[data-theme='dark'] {
+          --bg: #ffffff;
+          --paper: #ffffff;
+          --ink: #0f0f0f;
+          --body: #1f1f1f;
+          --muted: #525252;
+          --rule: #d4d4d0;
+          --rule-strong: #0f0f0f;
+        }
+
+        html {
+          font-size: 11.8px;
+          line-height: 1.54;
+          background: #ffffff;
+          color: #0f0f0f;
+        }
+
+        body {
+          padding: 0;
+          background: #ffffff;
+        }
+
+        .toolbar {
+          display: none !important;
+        }
+
+        /* Clean full-bleed A4 sheet (no awkward floating border box or '+' OCR noise) */
+        .cv-sheet {
+          max-width: none;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          background: #ffffff;
+        }
+
+        .cv-sec {
+          margin-top: 1.35rem;
+        }
+
+        a {
+          text-decoration: none;
+          color: #0f0f0f;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .cv-sheet {
+          padding: 1.5rem 1.15rem;
+        }
+        .cv-entry-head {
+          flex-direction: column;
+          gap: 0.15rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="toolbar" aria-label="CV controls">
+      <div class="toolbar-group">
+        <a href={backHref}>{copy.back}</a>
+        <a href={otherCvHref}>{copy.switchLang}</a>
+        <button type="button" data-theme-btn>[light]</button>
+      </div>
+      <div class="toolbar-group">
+        <a href={pdfHref} download class="primary">{copy.download}</a>
+        <a href={otherPdfHref} download>{copy.downloadOther}</a>
+        <button type="button" data-print>[print]</button>
+      </div>
+    </nav>
+
+    <article class="cv-sheet">
+      <header class="cv-header">
+        <h1 class="cv-name">MUHAMMAD CAESAR RIFQI</h1>
+        <p class="cv-role">{copy.role}</p>
+        <p class="cv-contact">
+          <span>{copy.location}</span>
+          <span>|</span>
+          <a href="mailto:muhammadcaesarrifqi@gmail.com">muhammadcaesarrifqi@gmail.com</a>
+          <span>|</span>
+          <a href="https://caesar.is-a.dev" target="_blank" rel="noopener">https://caesar.is-a.dev</a>
+          <span>|</span>
+          <a href="https://github.com/itzcaesar" target="_blank" rel="noopener">https://github.com/itzcaesar</a>
+        </p>
+      </header>
+
+      <section class="cv-sec">
+        <h2 class="cv-sec-title">{copy.summaryLabel}</h2>
+        <p class="cv-prose">{copy.summary}</p>
+      </section>
+
+      <section class="cv-sec">
+        <h2 class="cv-sec-title">{copy.skillsLabel}</h2>
+        <div class="skill-lines">
+          <p>
+            <span class="skill-label">{copy.profLabel}:</span>{' '}
+            {profSkills.join(', ')}.
+          </p>
+          <p>
+            <span class="skill-label">{copy.techLabel}:</span>{' '}
+            {techSkills.join(', ')}.
+          </p>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <h2 class="cv-sec-title">{copy.expLabel}</h2>
+
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3 class="cv-entry-title">{copy.alRole}</h3>
+            <span class="cv-entry-date">{copy.alPeriod}</span>
+          </div>
+          <p class="cv-entry-sub">{copy.alSub}</p>
+          <ul class="cv-bullets">
+            {copy.alBullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3 class="cv-entry-title">{copy.istecTitle}</h3>
+            <span class="cv-entry-date">{copy.istecPeriod}</span>
+          </div>
+          <p class="cv-entry-sub">{copy.istecSub}</p>
+          <ul class="cv-bullets">
+            {copy.istecBullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <h2 class="cv-sec-title">{copy.projLabel}</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3 class="cv-entry-title">{copy.midasTitle}</h3>
+            <span class="cv-entry-date">{copy.midasPeriod}</span>
+          </div>
+          <p class="cv-entry-sub">{copy.midasSub}</p>
+          <ul class="cv-bullets">
+            {copy.midasBullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <h2 class="cv-sec-title">{copy.eduLabel}</h2>
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3 class="cv-entry-title">{copy.eduTitle}</h3>
+            <span class="cv-entry-date">{copy.eduPeriod}</span>
+          </div>
+          <p class="cv-entry-sub">{copy.eduSub}</p>
+          <ul class="cv-bullets">
+            {copy.eduBullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section class="cv-sec">
+        <h2 class="cv-sec-title">{copy.addLabel}</h2>
+        <ul class="cv-bullets">
+          <li>{copy.addLine}</li>
+        </ul>
+      </section>
+    </article>
+
+    <script>
+      const root = document.documentElement;
+      const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-btn]');
+      const isDarkNow = () => {
+        if (root.dataset.theme === 'dark') return true;
+        if (root.dataset.theme === 'light') return false;
+        return window.matchMedia('(prefers-color-scheme: dark)').matches;
+      };
+      const syncLabel = () => {
+        if (themeBtn) themeBtn.textContent = isDarkNow() ? '[light]' : '[dark]';
+      };
+      syncLabel();
+      themeBtn?.addEventListener('click', () => {
+        const next = isDarkNow() ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {
+          localStorage.setItem('mono-theme', next);
+        } catch {}
+        syncLabel();
+      });
+      document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+    </script>
+  </body>
+</html>
