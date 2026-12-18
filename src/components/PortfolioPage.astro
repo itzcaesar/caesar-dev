@@ -104,7 +104,7 @@ const personSchema = {
 };
 
 const cmdItems = [
-  { label: isId ? 'pengalaman' : 'work', meta: '#work', href: '#work' },
+  { label: isId ? 'pengalaman & pendidikan' : 'work & education', meta: '#work', href: '#work' },
   { label: isId ? 'proyek' : 'projects', meta: '#projects', href: '#projects' },
   { label: 'github', meta: '#github', href: '#github' },
   { label: 'stack', meta: '#stack', href: '#stack' },
@@ -265,10 +265,10 @@ const cmdItems = [
         </div>
       </section>
 
-      <!-- Tile 2: Work Experience -->
+      <!-- Tile 2: Work & Education -->
       <section id="work" class="tile tile-work">
         <div class="tile-head">
-          <h2>{isId ? 'pengalaman' : 'work'}</h2>
+          <h2>{isId ? 'pengalaman & pendidikan' : 'work & education'}</h2>
           <span class="faint tnum">
             {experience[0]?.start.replace('-', '.')}–{experience[0]?.end ? String(experience[0].end).replace('-', '.') : isId ? 'sekarang' : 'now'}
           </span>
