@@ -126,8 +126,8 @@
     "year": "2026",
     "stars": 0,
     "summary": {
-      "en": "Motorcycle ownership platform built around AstraPay payments. Riders book workshop service and track rides, workshops manage queues and earnings, and ops monitor from one console.",
-      "id": "Platform kepemilikan motor berbasis pembayaran AstraPay. Rider bisa booking servis dan tracking perjalanan, bengkel mengatur antrean dan pemasukan, dan tim ops memantau semuanya dari satu console."
+      "en": "2nd Place at AstraPay Hackathon. Motorcycle ownership platform built around AstraPay payments — riders book workshop service and track rides, workshops manage queues and earnings, and ops monitor from one console.",
+      "id": "Juara 2 AstraPay Hackathon. Platform kepemilikan motor berbasis pembayaran AstraPay — rider bisa booking servis dan tracking perjalanan, bengkel mengatur antrean dan pemasukan, dan tim ops memantau dari satu console."
     },
     "flow": "RIDER APP ──▶ ASTRAPAY ──▶ WORKSHOP QUEUE ──▶ OPS CONSOLE",
     "notes": {
