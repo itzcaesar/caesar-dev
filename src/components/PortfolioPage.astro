@@ -124,6 +124,7 @@ const personSchema = {
 };
 
 const cmdItems = [
+  { label: isId ? 'tentang' : 'about', meta: '#about', href: '#about' },
   { label: isId ? 'pengalaman & pendidikan' : 'work & education', meta: '#work', href: '#work' },
   { label: isId ? 'proyek' : 'projects', meta: '#projects', href: '#projects' },
   { label: 'github', meta: '#github', href: '#github' },
@@ -206,6 +207,7 @@ const cmdItems = [
         <a href="#top" class="topbar-brand">caesar</a>
 
         <nav class="topbar-nav" aria-label="Sections">
+          <a href="#about" data-nav="about" class="is-active">{isId ? 'tentang' : 'about'}</a>
           <a href="#work" data-nav="work">{isId ? 'pengalaman' : 'work'}</a>
           <a href="#projects" data-nav="projects">{isId ? 'proyek' : 'projects'}</a>
           <a href="#github" data-nav="github">github</a>
@@ -228,7 +230,7 @@ const cmdItems = [
     <!-- Widened Monochrome Bento Grid -->
     <main class="bento">
       <!-- Tile 1: Identity & Intro -->
-      <section class="tile tile-hero" aria-label="Profile">
+      <section id="about" class="tile tile-hero" aria-label={isId ? 'Tentang' : 'About'}>
         <div>
           <div class="hero-top">
             <div class="hero-identity">
@@ -269,6 +271,27 @@ const cmdItems = [
             <span class="faint">{isId ? 'status:' : 'open to:'}</span>{' '}
             {isId ? 'magang, full-time & freelance.' : 'internships, full-time & freelance roles.'}
           </p>
+
+          <dl class="hero-facts">
+            <div class="hero-fact">
+              <dt class="faint">{isId ? 'fokus' : 'focus'}</dt>
+              <dd>Backend &amp; infra · Native C++ · Game dev</dd>
+            </div>
+            <div class="hero-fact">
+              <dt class="faint">{isId ? 'peran' : 'role'}</dt>
+              <dd>
+                {
+                  isId
+                    ? 'Tech Lead @ AL-Store (VPS, PR, dev cycle)'
+                    : 'Tech Lead @ AL-Store (VPS, PRs, dev cycle)'
+                }
+              </dd>
+            </div>
+            <div class="hero-fact">
+              <dt class="faint">{isId ? 'bahasa' : 'speaks'}</dt>
+              <dd>Bahasa Indonesia · English</dd>
+            </div>
+          </dl>
         </div>
 
         <div class="links no-print">
@@ -765,14 +788,16 @@ const cmdItems = [
 
       /* Scroll-spy & Bento Tile Highlight for floating topbar */
       const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
-      const sections = ['work', 'projects', 'github', 'stack', 'contact']
+      const sections = ['about', 'work', 'projects', 'github', 'stack', 'contact']
         .map((id) => document.getElementById(id))
         .filter((el): el is HTMLElement => Boolean(el));
 
       let focusTimer = 0;
+      let spyLockUntil = 0;
       const focusTile = (targetId: string) => {
         const el = document.getElementById(targetId);
         if (!el) return;
+        spyLockUntil = performance.now() + 900;
         navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === targetId));
         sections.forEach((s) => s.classList.remove('is-focused'));
         el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
@@ -788,16 +813,23 @@ const cmdItems = [
           if (!id) return;
           e.preventDefault();
           focusTile(id);
+          link.blur();
           history.replaceState(null, '', `#${id}`);
         });
       });
 
       const spy = new IntersectionObserver(
         (entries) => {
+          if (performance.now() < spyLockUntil) return;
+          if (window.scrollY < 48) {
+            navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === 'about'));
+            return;
+          }
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
             const id = entry.target.id;
             navLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.nav === id));
+            break;
           }
         },
         { rootMargin: '-20% 0px -70% 0px' },
