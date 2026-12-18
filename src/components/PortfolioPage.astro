@@ -74,6 +74,26 @@ for (let i = 0; i < days.length; i += 7) {
 
 const topLangs = github.languages.slice(0, 6);
 
+/* Live activity metrics & latest pushes computed from synced github.json */
+const activeDays = days.filter((d) => d.count > 0).length;
+const activePct = days.length ? Math.round((activeDays / days.length) * 100) : 0;
+let longestStreak = 0;
+let curStreak = 0;
+let peakDay = days[0] ?? { date: '', count: 0 };
+for (const d of days) {
+  if (d.count > 0) {
+    curStreak += 1;
+    if (curStreak > longestStreak) longestStreak = curStreak;
+  } else {
+    curStreak = 0;
+  }
+  if (d.count > peakDay.count) peakDay = d;
+}
+const last30Commits = days.slice(-30).reduce((sum, d) => sum + d.count, 0);
+const recentPushes = github.repos
+  .filter((r) => r.name.toLowerCase() !== github.user.toLowerCase())
+  .slice(0, 3);
+
 const stackGroups = [
   { label: 'backend', cat: 'backend' },
   { label: 'infra', cat: 'tools' },
@@ -492,6 +512,53 @@ const cmdItems = [
               ))
             }
           </ul>
+        </div>
+
+        <div class="gh-block gh-telemetry">
+          <div class="gh-subhead">
+            <span>{isId ? 'aktivitas' : 'activity'}</span>
+          </div>
+          <div class="gh-metrics tnum">
+            <div class="gh-metric">
+              <span class="faint">{isId ? 'hari aktif' : 'active days'}</span>
+              <strong>{activeDays} <span class="muted">({activePct}%)</span></strong>
+            </div>
+            <div class="gh-metric">
+              <span class="faint">{isId ? 'streak maks' : 'best streak'}</span>
+              <strong>{longestStreak}d</strong>
+            </div>
+            <div class="gh-metric">
+              <span class="faint">{isId ? '30 hari' : 'last 30d'}</span>
+              <strong>{numFmt.format(last30Commits)}</strong>
+            </div>
+            <div class="gh-metric" title={peakDay.date}>
+              <span class="faint">{isId ? 'puncak/hari' : 'peak day'}</span>
+              <strong>{peakDay.count}</strong>
+            </div>
+          </div>
+
+          {
+            recentPushes.length > 0 && (
+              <div class="gh-pushes">
+                <div class="gh-subhead" style="margin-top:0.95rem;margin-bottom:0.45rem">
+                  <span>{isId ? 'push terbaru' : 'latest pushes'}</span>
+                </div>
+                <ul class="push-list tnum">
+                  {recentPushes.map((r) => (
+                    <li class="push-row">
+                      <a href={r.url} target="_blank" rel="noopener">
+                        {r.name}
+                      </a>
+                      <span class="push-meta">
+                        {r.language && <span class="muted">{r.language}</span>}
+                        <span class="faint">{r.pushedAt}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
         </div>
       </section>
 
