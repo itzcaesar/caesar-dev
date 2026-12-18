@@ -8,12 +8,12 @@
   --rule: #c4c4ba;
   --rule-strong: #8d8d83;
 
-  --topbar-bg: rgba(255, 255, 255, 0.86);
+  --topbar-bg: rgba(255, 255, 255, 0.9);
   --topbar-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
-  --tile-bg: rgba(255, 255, 255, 0.8);
+  --tile-bg: rgba(255, 255, 255, 0.88);
   --tile-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 8px 24px rgba(0, 0, 0, 0.035);
-  --cell-bg: rgba(250, 250, 247, 0.92);
-  --sub-bg: rgba(244, 244, 239, 0.88);
+  --cell-bg: rgba(250, 250, 247, 0.95);
+  --sub-bg: rgba(244, 244, 239, 0.92);
 
   --heat-0: #dfe3dd;
   --heat-1: #9be9a8;
@@ -34,12 +34,12 @@
     --rule: #262626;
     --rule-strong: #3a3a3a;
 
-    --topbar-bg: color-mix(in srgb, var(--bg) 68%, transparent);
+    --topbar-bg: color-mix(in srgb, var(--bg) 84%, transparent);
     --topbar-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
-    --tile-bg: color-mix(in srgb, var(--bg) 56%, transparent);
+    --tile-bg: color-mix(in srgb, var(--bg) 82%, transparent);
     --tile-shadow: none;
-    --cell-bg: color-mix(in srgb, var(--bg) 78%, transparent);
-    --sub-bg: color-mix(in srgb, var(--bg) 55%, transparent);
+    --cell-bg: color-mix(in srgb, var(--bg) 90%, transparent);
+    --sub-bg: color-mix(in srgb, var(--bg) 86%, transparent);
 
     --heat-0: #161b22;
     --heat-1: #0e4429;
@@ -59,12 +59,12 @@
   --rule: #262626;
   --rule-strong: #3a3a3a;
 
-  --topbar-bg: color-mix(in srgb, var(--bg) 68%, transparent);
+  --topbar-bg: color-mix(in srgb, var(--bg) 84%, transparent);
   --topbar-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
-  --tile-bg: color-mix(in srgb, var(--bg) 56%, transparent);
+  --tile-bg: color-mix(in srgb, var(--bg) 82%, transparent);
   --tile-shadow: none;
-  --cell-bg: color-mix(in srgb, var(--bg) 78%, transparent);
-  --sub-bg: color-mix(in srgb, var(--bg) 55%, transparent);
+  --cell-bg: color-mix(in srgb, var(--bg) 90%, transparent);
+  --sub-bg: color-mix(in srgb, var(--bg) 86%, transparent);
 
   --heat-0: #161b22;
   --heat-1: #0e4429;
@@ -227,8 +227,8 @@ main.bento {
   border: 1px solid var(--rule);
   background: var(--tile-bg);
   box-shadow: var(--tile-shadow);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
   transition: border-color 240ms ease, box-shadow 280ms ease;
