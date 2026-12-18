@@ -199,7 +199,7 @@ const cmdItems = [
             <span class="lbl-mobile">[menu]</span>
           </button>
           <a href={otherHref} hreflang={isId ? 'en' : 'id'}>[{isId ? 'en' : 'id'}]</a>
-          <button type="button" data-bg-btn>[motion: on]</button>
+          <button type="button" data-bg-btn>[bg: on]</button>
           <button type="button" data-theme-btn>[light]</button>
         </div>
       </div>
@@ -671,7 +671,7 @@ const cmdItems = [
       /* Background ASCII toggle */
       const bgBtn = document.querySelector<HTMLButtonElement>('[data-bg-btn]');
       const syncBgLabel = () => {
-        if (bgBtn) bgBtn.textContent = root.dataset.bg === 'off' ? '[motion: off]' : '[motion: on]';
+        if (bgBtn) bgBtn.textContent = root.dataset.bg === 'off' ? '[bg: off]' : '[bg: on]';
       };
       const toggleBg = () => {
         const nextOff = root.dataset.bg !== 'off';
