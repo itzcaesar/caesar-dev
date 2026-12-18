@@ -15,11 +15,11 @@
   --cell-bg: rgba(250, 250, 247, 0.92);
   --sub-bg: rgba(244, 244, 239, 0.88);
 
-  --heat-0: #e4e4dc;
-  --heat-1: #bdbdb3;
-  --heat-2: #85857c;
-  --heat-3: #484843;
-  --heat-4: #0a0a0a;
+  --heat-0: #dfe3dd;
+  --heat-1: #9be9a8;
+  --heat-2: #40c463;
+  --heat-3: #30a14e;
+  --heat-4: #216e39;
 
   --ascii-rgb: 10, 10, 10;
   --max-w: 1120px;
@@ -41,11 +41,11 @@
     --cell-bg: color-mix(in srgb, var(--bg) 78%, transparent);
     --sub-bg: color-mix(in srgb, var(--bg) 55%, transparent);
 
-    --heat-0: #171717;
-    --heat-1: #2e2e2e;
-    --heat-2: #555555;
-    --heat-3: #929292;
-    --heat-4: #e5e5e5;
+    --heat-0: #161b22;
+    --heat-1: #0e4429;
+    --heat-2: #006d32;
+    --heat-3: #26a641;
+    --heat-4: #39d353;
 
     --ascii-rgb: 229, 229, 229;
   }
@@ -66,11 +66,11 @@
   --cell-bg: color-mix(in srgb, var(--bg) 78%, transparent);
   --sub-bg: color-mix(in srgb, var(--bg) 55%, transparent);
 
-  --heat-0: #171717;
-  --heat-1: #2e2e2e;
-  --heat-2: #555555;
-  --heat-3: #929292;
-  --heat-4: #e5e5e5;
+  --heat-0: #161b22;
+  --heat-1: #0e4429;
+  --heat-2: #006d32;
+  --heat-3: #26a641;
+  --heat-4: #39d353;
 
   --ascii-rgb: 229, 229, 229;
 }

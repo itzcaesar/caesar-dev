@@ -1040,7 +1040,7 @@ const cmdItems = [
 
           const rgb = getComputedStyle(root).getPropertyValue('--ascii-rgb').trim() || '229, 229, 229';
           const dark = isDarkNow();
-          const maxAlpha = dark ? 0.36 : 0.34;
+          const maxAlpha = dark ? 0.44 : 0.56;
           const scrollShift = window.scrollY * 0.0014;
 
           const scenePos = sec / CYCLE_SEC;
@@ -1130,7 +1130,8 @@ const cmdItems = [
               }
 
               if (val < 0.05 || ch === ' ') continue;
-              const alpha = Math.min(0.62, val * maxAlpha + boost);
+              const curved = dark ? val : Math.pow(val, 0.82);
+              const alpha = Math.min(0.76, curved * maxAlpha + boost);
               ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
               ctx.fillText(ch, px, py);
             }
