@@ -1,6 +1,6 @@
 {
   "user": "itzcaesar",
-  "syncedAt": "2026-12-19",
+  "syncedAt": "2026-12-20",
   "followers": 10,
   "accountCreatedYear": 2025,
   "pinned": [
@@ -12,19 +12,19 @@
     "laporin"
   ],
   "publicRepos": 20,
-  "stars": 13,
+  "stars": 14,
   "languages": [
     {
       "name": "TypeScript",
-      "share": 44.6
+      "share": 44.5
     },
     {
       "name": "C++",
-      "share": 32.6
+      "share": 32.7
     },
     {
       "name": "Python",
-      "share": 12
+      "share": 11.9
     },
     {
       "name": "CSS",
@@ -49,21 +49,10 @@
   ],
   "repos": [
     {
-      "name": "caesar-dev",
-      "description": "💻My portfolio website.",
-      "language": "Astro",
-      "stars": 0,
-      "url": "https://github.com/itzcaesar/caesar-dev",
-      "homepage": "https://caesar-dev.vercel.app",
-      "topics": [],
-      "createdAt": "2025-12-18",
-      "pushedAt": "2026-12-18"
-    },
-    {
       "name": "OpenMix",
       "description": "🔊 Virtual audio mixer for Windows: ASIO/WASAPI, VST3 hosting per strip, multi-device buses, per-app audio capture.",
       "language": "C++",
-      "stars": 3,
+      "stars": 4,
       "url": "https://github.com/itzcaesar/OpenMix",
       "homepage": "https://itzcaesar.github.io/OpenMix/",
       "topics": [
@@ -74,7 +63,18 @@
         "windows"
       ],
       "createdAt": "2026-11-19",
-      "pushedAt": "2026-12-18"
+      "pushedAt": "2026-12-19"
+    },
+    {
+      "name": "caesar-dev",
+      "description": "💻My portfolio website.",
+      "language": "Astro",
+      "stars": 0,
+      "url": "https://github.com/itzcaesar/caesar-dev",
+      "homepage": "https://caesar-dev.vercel.app",
+      "topics": [],
+      "createdAt": "2025-12-18",
+      "pushedAt": "2026-12-19"
     },
     {
       "name": "endowment-aquarium-api",
@@ -313,43 +313,8 @@
   ],
   "firstRepoYear": 2025,
   "contributions": {
-    "total": 2227,
+    "total": 2230,
     "days": [
-      {
-        "date": "2025-12-14",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-15",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-16",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-17",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-18",
-        "level": 1,
-        "count": 1
-      },
-      {
-        "date": "2025-12-19",
-        "level": 0,
-        "count": 0
-      },
-      {
-        "date": "2025-12-20",
-        "level": 0,
-        "count": 0
-      },
       {
         "date": "2025-12-21",
         "level": 0,
@@ -2168,10 +2133,15 @@
       {
         "date": "2026-12-19",
         "level": 1,
-        "count": 7
+        "count": 10
+      },
+      {
+        "date": "2026-12-20",
+        "level": 0,
+        "count": 0
       }
     ],
-    "from": "2025-12-14",
-    "to": "2026-12-19"
+    "from": "2025-12-21",
+    "to": "2026-12-20"
   }
 }
