@@ -1,6 +1,6 @@
 {
   "user": "itzcaesar",
-  "syncedAt": "2026-12-22",
+  "syncedAt": "2026-12-23",
   "followers": 10,
   "accountCreatedYear": 2025,
   "pinned": [
@@ -49,6 +49,17 @@
   ],
   "repos": [
     {
+      "name": "caesar-dev",
+      "description": "💻My portfolio website.",
+      "language": "Astro",
+      "stars": 0,
+      "url": "https://github.com/itzcaesar/caesar-dev",
+      "homepage": "https://caesar-dev.vercel.app",
+      "topics": [],
+      "createdAt": "2025-12-18",
+      "pushedAt": "2026-12-22"
+    },
+    {
       "name": "OpenMix",
       "description": "🔊 Virtual audio mixer for Windows: ASIO/WASAPI, VST3 hosting per strip, multi-device buses, per-app audio capture.",
       "language": "C++",
@@ -63,17 +74,6 @@
         "windows"
       ],
       "createdAt": "2026-11-19",
-      "pushedAt": "2026-12-21"
-    },
-    {
-      "name": "caesar-dev",
-      "description": "💻My portfolio website.",
-      "language": "Astro",
-      "stars": 0,
-      "url": "https://github.com/itzcaesar/caesar-dev",
-      "homepage": "https://caesar-dev.vercel.app",
-      "topics": [],
-      "createdAt": "2025-12-18",
       "pushedAt": "2026-12-21"
     },
     {
@@ -2149,9 +2149,14 @@
         "date": "2026-12-22",
         "level": 1,
         "count": 4
+      },
+      {
+        "date": "2026-12-23",
+        "level": 0,
+        "count": 0
       }
     ],
     "from": "2025-12-21",
-    "to": "2026-12-22"
+    "to": "2026-12-23"
   }
 }
