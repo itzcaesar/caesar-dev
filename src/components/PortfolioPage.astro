@@ -216,9 +216,8 @@ const cmdItems = [
         </nav>
 
         <div class="topbar-tools">
-          <button type="button" data-cmd-open aria-label="Search or jump to section">
-            <span class="lbl-desktop">[search]</span>
-            <span class="lbl-mobile">[menu]</span>
+          <button type="button" class="desktop-only" data-cmd-open aria-label="Search or jump to section">
+            [search]
           </button>
           <a href={otherHref} hreflang={isId ? 'en' : 'id'}>[{isId ? 'en' : 'id'}]</a>
           <button type="button" data-bg-btn>[bg: on]</button>
@@ -647,9 +646,9 @@ const cmdItems = [
         <div class="foot-row">
           <span>© 2026 {profile.name.toLowerCase()} · {isId ? 'tanpa tracking · tanpa cookie' : 'no tracking · no cookies'}</span>
           <span class="no-print" style="display:flex;gap:1.1rem;flex-wrap:wrap">
-            <span>keys: / jump · j/k move · n scene · t theme · b bg</span>
+            <span class="desktop-only">keys: / jump · j/k move · n scene · t theme · b bg</span>
             <button type="button" class="tnum" data-scene-btn title="Switch background scene (key: n)">
-              [01/03 ridge]
+              [01/26 night coast]
             </button>
           </span>
         </div>
@@ -730,8 +729,11 @@ const cmdItems = [
     </dialog>
 
     <script>
+      import { initAsciiBackdrop } from '../lib/ascii-scenes/backdrop';
+
       const root = document.documentElement;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let redrawBackdrop = () => {};
 
       /* Live Bandung clock (WIB / UTC+7) */
       const clockEl = document.querySelector<HTMLTimeElement>('[data-clock]');
@@ -764,6 +766,7 @@ const cmdItems = [
           localStorage.setItem('mono-theme', next);
         } catch {}
         syncThemeLabel();
+        redrawBackdrop();
       };
       syncThemeLabel();
       themeBtn?.addEventListener('click', toggleTheme);
@@ -781,6 +784,7 @@ const cmdItems = [
           localStorage.setItem('mono-bg', nextOff ? 'off' : 'on');
         } catch {}
         syncBgLabel();
+        if (!nextOff) redrawBackdrop();
       };
       syncBgLabel();
       bgBtn?.addEventListener('click', toggleBg);
@@ -881,395 +885,15 @@ const cmdItems = [
         });
       }
 
-      /* Full-Screen Touch & Cursor-Reactive Auto-Morphing Monochrome ASCII Backdrop */
+      /* Full-Screen Touch & Cursor-Reactive Monochrome ascii.rest Backdrop (26 non-sponsor scenes) */
       const canvas = document.querySelector<HTMLCanvasElement>('[data-ascii-bg]');
       const sceneBtn = document.querySelector<HTMLButtonElement>('[data-scene-btn]');
-      const SCENE_NAMES = ['01/03 ridge', '02/03 silk', '03/03 topo'] as const;
       let skipScene = () => {};
-      let spawnRipple = (_x: number, _y: number, _power = 1) => {};
 
       if (canvas) {
-        const ctx = canvas.getContext('2d');
-        const CELL_W = 10;
-        const CELL_H = 17;
-        const CYCLE_SEC = 16;
-        const FADE_SEC = 3.5;
-        const isCoarsePointer = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-
-        interface Ripple {
-          x: number;
-          y: number;
-          born: number;
-          power: number;
-        }
-        const ripples: Ripple[] = [];
-
-        let cols = 0;
-        let rows = 0;
-        let width = 0;
-        let height = 0;
-        let dpr = 1;
-        let mx = -9999;
-        let my = -9999;
-        let smx = -9999;
-        let smy = -9999;
-        let prevX = -9999;
-        let prevY = -9999;
-        let pointerEnergy = 0;
-        let elapsed = 0;
-        let lastSceneLabel = -1;
-
-        const resize = () => {
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
-          width = window.innerWidth;
-          height = window.innerHeight;
-          canvas.width = Math.floor(width * dpr);
-          canvas.height = Math.floor(height * dpr);
-          cols = Math.ceil(width / CELL_W);
-          rows = Math.ceil(height / CELL_H);
-        };
-
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
-
-        spawnRipple = (x: number, y: number, power = 1) => {
-          ripples.push({ x, y, born: elapsed, power });
-          if (ripples.length > 6) ripples.shift();
-        };
-
-        const updatePointer = (x: number, y: number, isTouch = false) => {
-          mx = x;
-          my = y;
-          if (smx < -1000) {
-            smx = x;
-            smy = y;
-          }
-          if (prevX > -1000) {
-            const speed = Math.hypot(x - prevX, y - prevY);
-            pointerEnergy = Math.min(0.9, pointerEnergy + speed * (isTouch ? 0.018 : 0.006));
-            if (isTouch && speed > 22) spawnRipple(x, y, 0.45);
-          }
-          prevX = x;
-          prevY = y;
-        };
-
-        window.addEventListener(
-          'pointermove',
-          (e) => updatePointer(e.clientX, e.clientY, e.pointerType === 'touch'),
-          { passive: true },
-        );
-        // Touch shockwaves only on touch / mobile view so desktop clicks stay calm
-        window.addEventListener(
-          'pointerdown',
-          (e) => {
-            const isTouch = e.pointerType === 'touch' || isCoarsePointer;
-            updatePointer(e.clientX, e.clientY, isTouch);
-            if (isTouch) spawnRipple(e.clientX, e.clientY, 0.9);
-          },
-          { passive: true },
-        );
-        window.addEventListener(
-          'touchstart',
-          (e) => {
-            const t = e.touches[0];
-            if (!t) return;
-            updatePointer(t.clientX, t.clientY, true);
-            spawnRipple(t.clientX, t.clientY, 0.9);
-          },
-          { passive: true },
-        );
-        window.addEventListener(
-          'touchmove',
-          (e) => {
-            const t = e.touches[0];
-            if (!t) return;
-            updatePointer(t.clientX, t.clientY, true);
-          },
-          { passive: true },
-        );
-        window.addEventListener(
-          'pointerleave',
-          () => {
-            mx = -9999;
-            my = -9999;
-            prevX = -9999;
-            prevY = -9999;
-          },
-          { passive: true },
-        );
-
-        const smoothstep = (x: number) => {
-          const c = Math.max(0, Math.min(1, x));
-          return c * c * (3 - 2 * c);
-        };
-
-        const fillMountains = (buf: Float32Array, chBuf: string[], t: number, scroll: number) => {
-          const drift = t * 0.14 + scroll * 0.18;
-          for (let r = 0; r < rows; r++) {
-            const v = r / Math.max(rows - 1, 1);
-            for (let c = 0; c < cols; c++) {
-              const u = c / Math.max(cols - 1, 1);
-              const idx = r * cols + c;
-
-              const r1 = 0.24 + Math.sin(u * 5.8 + drift) * 0.08 + Math.cos(u * 12.5 - drift * 0.5) * 0.035;
-              const r2 = 0.44 + Math.sin(u * 4.3 - drift * 1.1 + 1.2) * 0.09 + Math.cos(u * 9.8) * 0.03;
-              const r3 = 0.64 + Math.cos(u * 5.4 + drift * 1.5) * 0.08 + Math.sin(u * 14.5) * 0.025;
-              const r4 = 0.82 + Math.sin(u * 7.6 - drift * 2.0) * 0.04;
-
-              if (Math.abs(v - r1) < 0.016) {
-                buf[idx] = 0.72;
-                chBuf[idx] = '/';
-              } else if (Math.abs(v - r2) < 0.018) {
-                buf[idx] = 0.85;
-                chBuf[idx] = '^';
-              } else if (Math.abs(v - r3) < 0.02) {
-                buf[idx] = 0.92;
-                chBuf[idx] = '#';
-              } else if (Math.abs(v - r4) < 0.016) {
-                buf[idx] = 0.75;
-                chBuf[idx] = '~';
-              } else if (v > r3 && v < r4) {
-                if ((c + r) % 2 === 0) {
-                  buf[idx] = 0.48;
-                  chBuf[idx] = '/';
-                }
-              } else if (v > r2 && v < r3) {
-                if ((c + r) % 3 === 0) {
-                  buf[idx] = 0.36;
-                  chBuf[idx] = ':';
-                }
-              } else if (v > r1 && v < r2) {
-                if ((c + r) % 4 === 0) {
-                  buf[idx] = 0.26;
-                  chBuf[idx] = '·';
-                }
-              } else if (v >= r4) {
-                const w = Math.sin(u * 26 - t * 2.0 + r * 0.7);
-                if (w > 0.15) {
-                  buf[idx] = 0.44;
-                  chBuf[idx] = w > 0.68 ? '~' : '-';
-                }
-              } else {
-                const hash = Math.sin(c * 91.7 + r * 213.3) * 19432.1;
-                if (hash - Math.floor(hash) > 0.988) {
-                  buf[idx] = 0.35;
-                  chBuf[idx] = '·';
-                }
-              }
-            }
-          }
-        };
-
-        const fillSilkWaves = (buf: Float32Array, chBuf: string[], t: number, scroll: number) => {
-          const silkGlyphs = ['·', ':', '-', '~', '/', '+', '*', '#'];
-          for (let r = 0; r < rows; r++) {
-            const v = r / Math.max(rows - 1, 1);
-            for (let c = 0; c < cols; c++) {
-              const u = c / Math.max(cols - 1, 1);
-              const idx = r * cols + c;
-
-              const x = u * 5.2;
-              const y = v * 3.8 + scroll * 0.4;
-              const warpX = Math.sin(y * 1.4 + t * 0.42) * 0.9 + Math.cos(x * 0.9 - t * 0.28) * 0.6;
-              const warpY = Math.cos(x * 1.2 - t * 0.36) * 0.9 + Math.sin(y * 1.1 + t * 0.24) * 0.5;
-              const wave =
-                Math.sin((x + warpX) * 2.1 + (y + warpY) * 1.7 - t * 0.65) * 0.55 +
-                Math.cos((x - warpY) * 1.6 - (y + warpX) * 2.2 + t * 0.45) * 0.45;
-
-              const ridge = 1 - Math.abs(wave);
-              if (ridge > 0.58) {
-                const norm = Math.pow((ridge - 0.58) / 0.42, 1.25);
-                buf[idx] = Math.min(1, 0.22 + norm * 0.78);
-                chBuf[idx] = silkGlyphs[Math.min(silkGlyphs.length - 1, Math.floor(norm * silkGlyphs.length))]!;
-              }
-            }
-          }
-        };
-
-        const fillTopography = (buf: Float32Array, chBuf: string[], t: number, scroll: number) => {
-          const topoGlyphs = ['·', '.', ':', '-', '~', '+', '/'];
-          for (let r = 0; r < rows; r++) {
-            const v = r / Math.max(rows - 1, 1);
-            for (let c = 0; c < cols; c++) {
-              const u = c / Math.max(cols - 1, 1);
-              const idx = r * cols + c;
-
-              const sx = u * 6.4;
-              const sy = v * 4.8 + scroll * 0.5;
-              const h1 = Math.sin(sx + t * 0.32 + Math.cos(sy * 0.9 - t * 0.2));
-              const h2 = Math.cos(sy - t * 0.26 + Math.sin(sx * 0.78 + t * 0.18));
-              const h3 = Math.sin((sx - sy) * 0.75 + t * 0.15) * 0.55;
-              const field = (h1 + h2 + h3) * 0.45;
-              const band = Math.abs((((field * 2.6) % 1) + 1) % 1 - 0.5) * 2;
-              if (band > 0.48) {
-                const norm = (band - 0.48) / 0.52;
-                buf[idx] = Math.min(1, 0.2 + norm * 0.72);
-                chBuf[idx] = topoGlyphs[Math.min(topoGlyphs.length - 1, Math.floor(norm * topoGlyphs.length))]!;
-              }
-            }
-          }
-        };
-
-        const renderScene = (sceneIdx: number, buf: Float32Array, chBuf: string[], t: number, scroll: number) => {
-          buf.fill(0);
-          chBuf.fill(' ');
-          const s = ((sceneIdx % 3) + 3) % 3;
-          if (s === 0) fillMountains(buf, chBuf, t, scroll);
-          else if (s === 1) fillSilkWaves(buf, chBuf, t, scroll);
-          else fillTopography(buf, chBuf, t, scroll);
-        };
-
-        let bufA = new Float32Array(0);
-        let chA: string[] = [];
-        let bufB = new Float32Array(0);
-        let chB: string[] = [];
-
-        const ensureBuffers = () => {
-          const n = cols * rows;
-          if (bufA.length !== n) {
-            bufA = new Float32Array(n);
-            chA = new Array<string>(n).fill(' ');
-            bufB = new Float32Array(n);
-            chB = new Array<string>(n).fill(' ');
-          }
-        };
-
-        const WAKE_CHARS = ['·', ':', '-', '~', '+', '*', '#'];
-
-        const drawFrame = (sec: number) => {
-          if (!ctx || root.dataset.bg === 'off') return;
-          ensureBuffers();
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          ctx.clearRect(0, 0, width, height);
-
-          // Prune expired ripples
-          for (let i = ripples.length - 1; i >= 0; i--) {
-            if (sec - ripples[i]!.born > 2.1) ripples.splice(i, 1);
-          }
-
-          const rgb = getComputedStyle(root).getPropertyValue('--ascii-rgb').trim() || '229, 229, 229';
-          const dark = isDarkNow();
-          const maxAlpha = dark ? 0.44 : 0.56;
-          const scrollShift = window.scrollY * 0.0014;
-
-          const scenePos = sec / CYCLE_SEC;
-          const currentScene = Math.floor(scenePos) % 3;
-          const nextScene = (currentScene + 1) % 3;
-          const localTime = sec % CYCLE_SEC;
-          const blend =
-            localTime > CYCLE_SEC - FADE_SEC
-              ? smoothstep((localTime - (CYCLE_SEC - FADE_SEC)) / FADE_SEC)
-              : 0;
-
-          if (sceneBtn && currentScene !== lastSceneLabel) {
-            lastSceneLabel = currentScene;
-            sceneBtn.textContent = `[${SCENE_NAMES[currentScene]}]`;
-          }
-
-          renderScene(currentScene, bufA, chA, sec, scrollShift);
-          if (blend > 0) {
-            renderScene(nextScene, bufB, chB, sec, scrollShift);
-          }
-
-          ctx.font = '400 11px "JetBrains Mono", ui-monospace, monospace';
-          ctx.textBaseline = 'top';
-
-          if (mx > -1000) {
-            smx += (mx - smx) * 0.14;
-            smy += (my - smy) * 0.14;
-          }
-          pointerEnergy *= 0.92;
-
-          for (let r = 0; r < rows; r++) {
-            const py = r * CELL_H;
-            for (let c = 0; c < cols; c++) {
-              const px = c * CELL_W;
-              const o = r * cols + c;
-
-              let val = bufA[o]!;
-              let ch = chA[o]!;
-              if (blend > 0) {
-                const vA = val * (1 - blend);
-                const vB = bufB[o]! * blend;
-                if (vB > vA) {
-                  val = vB;
-                  ch = chB[o]!;
-                } else {
-                  val = vA;
-                }
-              }
-
-              // Subtle cursor hover glow (gentler on desktop, richer wake on mobile touch)
-              let boost = 0;
-              if (mx > -1000) {
-                const dist = Math.hypot(px - smx, py - smy);
-                const radius = isCoarsePointer ? 175 + pointerEnergy * 60 : 140;
-                if (dist < radius) {
-                  const falloff = 1 - dist / radius;
-                  if (isCoarsePointer) {
-                    const ring = Math.sin(dist * 0.075 - sec * 3.0) * 0.5 + 0.5;
-                    const wake = falloff * falloff * (0.38 + pointerEnergy * 0.35) * (0.4 + ring * 0.6);
-                    boost += wake * 0.32;
-                    if (wake > val * 0.85) {
-                      val = Math.max(val, wake);
-                      ch = WAKE_CHARS[Math.min(WAKE_CHARS.length - 1, Math.floor(wake * WAKE_CHARS.length))]!;
-                    }
-                  } else {
-                    boost += falloff * falloff * 0.14;
-                  }
-                }
-              }
-
-              // Expanding touch shockwave ripples (mobile/touch only)
-              for (let k = 0; k < ripples.length; k++) {
-                const rp = ripples[k]!;
-                const age = sec - rp.born;
-                const waveR = age * 240;
-                const dist = Math.hypot(px - rp.x, py - rp.y);
-                const band = Math.abs(dist - waveR);
-                if (band < 44) {
-                  const fade = Math.max(0, 1 - age / 2.0) * rp.power;
-                  const crest = (1 - band / 44) * fade;
-                  boost += crest * 0.45;
-                  if (crest > 0.22) {
-                    val = Math.max(val, crest);
-                    ch = crest > 0.72 ? '#' : crest > 0.52 ? '*' : crest > 0.34 ? '+' : '~';
-                  }
-                }
-              }
-
-              if (val < 0.05 || ch === ' ') continue;
-              const curved = dark ? val : Math.pow(val, 0.82);
-              const alpha = Math.min(0.76, curved * maxAlpha + boost);
-              ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
-              ctx.fillText(ch, px, py);
-            }
-          }
-        };
-
-        skipScene = () => {
-          const next = Math.floor(elapsed / CYCLE_SEC) + 1;
-          elapsed = next * CYCLE_SEC + 0.05;
-          drawFrame(elapsed);
-        };
-
-        sceneBtn?.addEventListener('click', skipScene);
-
-        let lastTs = performance.now();
-        let lastDraw = 0;
-        const tick = (now: number) => {
-          if (!document.hidden && now - lastDraw >= 50) {
-            const dt = Math.min(0.1, (now - lastTs) / 1000);
-            lastTs = now;
-            lastDraw = now;
-            if (!reduceMotion) elapsed += dt * 0.48;
-            drawFrame(elapsed);
-          }
-          if (!reduceMotion) requestAnimationFrame(tick);
-        };
-
-        drawFrame(0.5);
-        if (!reduceMotion) requestAnimationFrame(tick);
+        const backdrop = initAsciiBackdrop(canvas, sceneBtn, { isDarkNow, reduceMotion });
+        skipScene = backdrop.nextScene;
+        redrawBackdrop = backdrop.redraw;
       }
 
       /* In-Page CV / PDF Preview Modal */
