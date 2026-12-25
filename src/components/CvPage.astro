@@ -1,12 +1,13 @@
 ---
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/600.css';
-import '@fontsource/inter/700.css';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/jetbrains-mono/600.css';
-import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+import { profile } from '../data/profile';
 import type { Lang } from '../i18n/ui';
 
 interface Props {
@@ -16,7 +17,11 @@ interface Props {
 const { lang } = Astro.props;
 const isId = lang === 'id';
 const backHref = isId ? '/id/' : '/';
-const otherCvHref = isId ? '/cv' : '/id/cv';
+const otherCvHref = isId ? '/cv/' : '/id/cv/';
+const canonical = new URL(isId ? '/id/cv/' : '/cv/', profile.site).href;
+const altEn = new URL('/cv/', profile.site).href;
+const altId = new URL('/id/cv/', profile.site).href;
+const ogImage = new URL('/og.png', profile.site).href;
 const pdfHref = isId ? '/cv-muhammad-caesar-rifqi-id.pdf' : '/cv-muhammad-caesar-rifqi-en.pdf';
 const otherPdfHref = isId ? '/cv-muhammad-caesar-rifqi-en.pdf' : '/cv-muhammad-caesar-rifqi-id.pdf';
 
@@ -144,7 +149,31 @@ const techSkills = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{copy.title}</title>
+    <meta name="description" content={copy.summary} />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={altEn} />
+    <link rel="alternate" hreflang="id" href={altId} />
+    <link rel="alternate" hreflang="x-default" href={altEn} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f6f2" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content={isId ? 'id_ID' : 'en_US'} />
+    <meta property="og:locale:alternate" content={isId ? 'en_US' : 'id_ID'} />
+    <meta property="og:title" content={copy.title} />
+    <meta property="og:description" content={copy.summary} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={copy.title} />
+    <meta name="twitter:description" content={copy.summary} />
+    <meta name="twitter:image" content={ogImage} />
     <script is:inline>
       (() => {
         try {

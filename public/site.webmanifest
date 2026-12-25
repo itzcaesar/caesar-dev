@@ -1,8 +1,11 @@
 {
+  "id": "/",
   "name": "Muhammad Caesar Rifqi",
   "short_name": "Caesar",
   "description": "Software Engineer & Game Developer in Bandung, Indonesia.",
+  "lang": "en",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0c0c0c",
   "theme_color": "#0c0c0c",
@@ -10,12 +13,14 @@
     {
       "src": "/icon.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/avatar.png",
       "sizes": "256x256",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

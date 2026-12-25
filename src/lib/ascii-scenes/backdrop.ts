@@ -26,10 +26,10 @@ export interface BackdropController {
   destroy: () => void;
 }
 
-const CYCLE_SEC = 18;
-const FADE_SEC = 2.6;
-const MANUAL_FADE_SEC = 0.9;
-const PREFETCH_AHEAD_SEC = 6;
+const CYCLE_SEC = 9;
+const FADE_SEC = 1.6;
+const MANUAL_FADE_SEC = 0.6;
+const PREFETCH_AHEAD_SEC = 4;
 
 const parsePaletteLuminance = (palette?: readonly string[]): Float32Array => {
   if (!palette?.length) return new Float32Array([1]);

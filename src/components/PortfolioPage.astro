@@ -1,7 +1,9 @@
 ---
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/600.css';
-import '@fontsource/jetbrains-mono/700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-600.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+import jmLatin400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import jmLatin700 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2?url';
 import '../styles/editorial.css';
 
 import { profile, emailHref } from '../data/profile';
@@ -101,26 +103,65 @@ const stackGroups = [
   { label: 'native/game', cat: 'game' },
 ] as const;
 
-const personSchema = {
+const siteSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: profile.name,
-  alternateName: profile.preferredName,
-  jobTitle: 'Software Engineer & Game Developer',
-  url: profile.site,
-  image: new URL('/avatar.png', profile.site).href,
-  email: `mailto:${profile.email}`,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: profile.location.city,
-    addressRegion: profile.location.region,
-    addressCountry: profile.location.country,
-  },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: profile.university,
-  },
-  sameAs: [profile.socials[0].url],
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${profile.site}/#person`,
+      name: profile.name,
+      alternateName: profile.preferredName,
+      jobTitle: profile.jobTitle[lang],
+      description: pageDesc,
+      url: profile.site,
+      image: new URL('/avatar.png', profile.site).href,
+      email: `mailto:${profile.email}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: profile.location.city,
+        addressRegion: profile.location.region,
+        addressCountry: profile.location.country,
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: profile.university,
+      },
+      ...(experience[0]
+        ? {
+            worksFor: {
+              '@type': 'Organization',
+              name: experience[0].company,
+              url: experience[0].companyUrl,
+            },
+          }
+        : {}),
+      knowsAbout: skills.slice(0, 18).map((s) => s.name),
+      award: [
+        '2nd Place, AstraPay Hackathon 2026',
+        'Bronze Medal, International Engineering Competition (ISTEC) 2024',
+      ],
+      sameAs: [profile.socials[0].url],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${profile.site}/#website`,
+      url: profile.site,
+      name: profile.name,
+      inLanguage: ['en', 'id'],
+      publisher: { '@id': `${profile.site}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${canonical}#profilepage`,
+      url: canonical,
+      name: pageTitle,
+      description: pageDesc,
+      inLanguage: lang,
+      dateModified: github.syncedAt,
+      isPartOf: { '@id': `${profile.site}/#website` },
+      mainEntity: { '@id': `${profile.site}/#person` },
+    },
+  ],
 };
 
 const cmdItems = [
@@ -155,14 +196,18 @@ const cmdItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDesc} />
+    <meta name="author" content={profile.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={altEn} />
     <link rel="alternate" hreflang="id" href={altId} />
     <link rel="alternate" hreflang="x-default" href={altEn} />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="font" type="font/woff2" href={jmLatin400} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={jmLatin700} crossorigin />
     <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f2f2ed" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/icon.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -170,18 +215,22 @@ const cmdItems = [
     <!-- OpenGraph & Twitter -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content={isId ? 'id_ID' : 'en_US'} />
+    <meta property="og:locale:alternate" content={isId ? 'en_US' : 'id_ID'} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDesc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pageTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDesc} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={pageTitle} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(siteSchema)} />
 
     <script is:inline>
       (() => {
@@ -239,15 +288,19 @@ const cmdItems = [
                 bandung, id · <time data-clock>--:--</time> wib
               </p>
             </div>
-            <img
-              src="/avatar.png"
-              alt={profile.name}
-              class="hero-avatar"
-              width="58"
-              height="58"
-              loading="eager"
-              decoding="async"
-            />
+            <picture>
+              <source srcset="/avatar.webp" type="image/webp" />
+              <img
+                src="/avatar.png"
+                alt={profile.name}
+                class="hero-avatar"
+                width="58"
+                height="58"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
 
           <p class="bio">
@@ -648,7 +701,7 @@ const cmdItems = [
           <span class="no-print" style="display:flex;gap:1.1rem;flex-wrap:wrap">
             <span class="desktop-only">keys: / jump · j/k move · n scene · t theme · b bg</span>
             <button type="button" class="tnum" data-scene-btn title="Switch background scene (key: n)">
-              [01/26 night coast]
+              [01/05 night coast]
             </button>
           </span>
         </div>
@@ -668,7 +721,7 @@ const cmdItems = [
           </button>
         </div>
         <div class="cv-modal-group">
-          <a href={isId ? '/id/cv' : '/cv'} data-cv-page-link>[open page]</a>
+          <a href={isId ? '/id/cv/' : '/cv/'} data-cv-page-link>[open page]</a>
           <a
             href={isId ? '/cv-muhammad-caesar-rifqi-id.pdf' : '/cv-muhammad-caesar-rifqi-en.pdf'}
             download
@@ -885,15 +938,22 @@ const cmdItems = [
         });
       }
 
-      /* Full-Screen Touch & Cursor-Reactive Monochrome ascii.rest Backdrop (26 non-sponsor scenes) */
+      /* Full-Screen Touch & Cursor-Reactive Monochrome ascii.rest Backdrop (5 curated non-sponsor scenes) */
       const canvas = document.querySelector<HTMLCanvasElement>('[data-ascii-bg]');
       const sceneBtn = document.querySelector<HTMLButtonElement>('[data-scene-btn]');
       let skipScene = () => {};
 
       if (canvas) {
-        const backdrop = initAsciiBackdrop(canvas, sceneBtn, { isDarkNow, reduceMotion });
-        skipScene = backdrop.nextScene;
-        redrawBackdrop = backdrop.redraw;
+        const startBackdrop = () => {
+          const backdrop = initAsciiBackdrop(canvas, sceneBtn, { isDarkNow, reduceMotion });
+          skipScene = backdrop.nextScene;
+          redrawBackdrop = backdrop.redraw;
+        };
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(startBackdrop, { timeout: 250 });
+        } else {
+          setTimeout(startBackdrop, 0);
+        }
       }
 
       /* In-Page CV / PDF Preview Modal */
@@ -908,7 +968,7 @@ const cmdItems = [
           targetLang === 'id'
             ? '/cv-muhammad-caesar-rifqi-id.pdf'
             : '/cv-muhammad-caesar-rifqi-en.pdf';
-        const pageUrl = targetLang === 'id' ? '/id/cv' : '/cv';
+        const pageUrl = targetLang === 'id' ? '/id/cv/' : '/cv/';
         if (cvFrame) cvFrame.src = `${pageUrl}?embed=1`;
         if (cvPageLink) cvPageLink.href = pageUrl;
         if (cvDlLink) cvDlLink.href = pdfUrl;
