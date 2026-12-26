@@ -1,6 +1,6 @@
 {
   "user": "itzcaesar",
-  "syncedAt": "2026-12-25",
+  "syncedAt": "2026-12-26",
   "followers": 10,
   "accountCreatedYear": 2025,
   "pinned": [
@@ -11,24 +11,28 @@
     "aman-gak-nih",
     "laporin"
   ],
-  "publicRepos": 20,
-  "stars": 14,
+  "publicRepos": 21,
+  "stars": 15,
   "languages": [
     {
       "name": "TypeScript",
-      "share": 47
+      "share": 43.4
     },
     {
       "name": "C++",
-      "share": 31.4
+      "share": 31.8
     },
     {
       "name": "Python",
-      "share": 11.2
+      "share": 11.3
+    },
+    {
+      "name": "C#",
+      "share": 2.9
     },
     {
       "name": "CSS",
-      "share": 2.3
+      "share": 2.4
     },
     {
       "name": "JavaScript",
@@ -41,13 +45,20 @@
     {
       "name": "HTML",
       "share": 1.2
-    },
-    {
-      "name": "QML",
-      "share": 1.2
     }
   ],
   "repos": [
+    {
+      "name": "CafeOrderingSystem",
+      "description": null,
+      "language": "C#",
+      "stars": 0,
+      "url": "https://github.com/itzcaesar/CafeOrderingSystem",
+      "homepage": null,
+      "topics": [],
+      "createdAt": "2026-12-25",
+      "pushedAt": "2026-12-25"
+    },
     {
       "name": "caesar-dev",
       "description": "💻My portfolio website.",
@@ -63,7 +74,7 @@
       "name": "OpenMix",
       "description": "🔊 Virtual audio mixer for Windows: ASIO/WASAPI, VST3 hosting per strip, multi-device buses, per-app audio capture.",
       "language": "C++",
-      "stars": 4,
+      "stars": 5,
       "url": "https://github.com/itzcaesar/OpenMix",
       "homepage": "https://itzcaesar.github.io/OpenMix/",
       "topics": [
@@ -313,7 +324,7 @@
   ],
   "firstRepoYear": 2025,
   "contributions": {
-    "total": 2314,
+    "total": 2336,
     "days": [
       {
         "date": "2025-12-21",
@@ -2162,11 +2173,16 @@
       },
       {
         "date": "2026-12-25",
+        "level": 2,
+        "count": 14
+      },
+      {
+        "date": "2026-12-26",
         "level": 1,
-        "count": 1
+        "count": 9
       }
     ],
     "from": "2025-12-21",
-    "to": "2026-12-25"
+    "to": "2026-12-26"
   }
 }
